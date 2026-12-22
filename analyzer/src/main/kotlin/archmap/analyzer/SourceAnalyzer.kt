@@ -77,6 +77,7 @@ class SourceAnalyzer {
                         moduleName = module.gradlePath
                         languageVersionSettings = LanguageVersionSettingsImpl.DEFAULT
                         addSourceRoots(sourceRoots)
+                        addSourceVirtualFiles(collectVirtualFiles(sourceRoots))
                         addRegularDependency(jdkModule)
                         addRegularDependency(libraryModule)
                     }
@@ -245,5 +246,31 @@ class SourceAnalyzer {
             }
         }
         return bestMatch?.second
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun collectVirtualFiles(roots: List<Path>): List<com.intellij.openapi.vfs.VirtualFile> {
+        return try {
+            val localFsClass = Class.forName("com.intellij.openapi.vfs.LocalFileSystem")
+            val instance = localFsClass.getMethod("getInstance").invoke(null)
+            val findFileByPath = localFsClass.getMethod("findFileByPath", String::class.java)
+            val refreshAndFind = localFsClass.methods.firstOrNull { it.name == "refreshAndFindFileByPath" && it.parameterCount == 1 }
+            val result = mutableListOf<com.intellij.openapi.vfs.VirtualFile>()
+            for (root in roots) {
+                Files.walk(root).use { stream ->
+                    stream.filter { Files.isRegularFile(it) && (it.toString().endsWith(".kt") || it.toString().endsWith(".java")) }
+                        .forEach { path ->
+                            val p = path.toAbsolutePath().normalize().toString()
+                            val vf = if (refreshAndFind != null) refreshAndFind.invoke(instance, p) else findFileByPath.invoke(instance, p)
+                            if (vf is com.intellij.openapi.vfs.VirtualFile) {
+                                result.add(vf)
+                            }
+                        }
+                }
+            }
+            result
+        } catch (_: Exception) {
+            emptyList()
+        }
     }
 }
