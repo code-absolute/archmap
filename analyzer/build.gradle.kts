@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":model"))
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.gradle.tooling.api)
+    implementation(libs.kotlin.analysis.api.standalone)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)

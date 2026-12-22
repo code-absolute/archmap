@@ -1,7 +1,7 @@
 [versions]
-kotlin = "2.0.21"
-kotlinx-serialization = "1.7.3"
-kaml = "0.61.0"
+kotlin = "2.5.0"
+kotlinx-serialization = "1.10.0"
+kaml = "0.104.0"
 clikt = "5.0.3"
 gradle-tooling = "8.12.1"
 junit = "5.11.4"
@@ -12,6 +12,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
 kaml = { module = "com.charleskorn.kaml:kaml", version.ref = "kaml" }
 gradle-tooling-api = { module = "org.gradle:gradle-tooling-api", version.ref = "gradle-tooling" }
+kotlin-analysis-api-standalone = { module = "org.jetbrains.kotlin:kotlin-analysis-api-standalone-implementation", version.ref = "kotlin" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 
