@@ -1,5 +1,5 @@
 package archmap.cli
 
-fun main(args: Array<String>) {
-    println("archmap")
-}
+import com.github.ajalt.clikt.core.main
+
+fun main(args: Array<String>) = ArchmapCommand().main(args)
