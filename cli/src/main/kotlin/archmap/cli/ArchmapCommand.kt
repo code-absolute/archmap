@@ -5,6 +5,7 @@ import archmap.cli.config.ConfigLoader
 import archmap.cli.config.LoadedConfig
 import archmap.analyzer.GradleProjectInspectionException
 import archmap.analyzer.GradleProjectInspector
+import archmap.analyzer.SourceAnalyzer
 import archmap.model.ArchitectureDiagram
 import archmap.model.architectureDiagramFromJson
 import archmap.model.toJsonString
@@ -118,13 +119,15 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
                 variant = variant,
             )
         } catch (e: GradleProjectInspectionException) {
-            throw AnalysisException("Failed to inspect Gradle project: ${e.message}", )
+            throw AnalysisException("Failed to inspect Gradle project: ${e.message}")
         }
 
-        throw AnalysisException(
-            "Analysis is not implemented yet (Milestone 3). Gradle model extracted (${descriptor.modules.size} modules). " +
-                "Provide inputs.modelFile in config to emit a report from an existing model."
-        )
+        val projectName = repoRoot.fileName?.toString()?.ifBlank { "project" } ?: "project"
+        return try {
+            SourceAnalyzer().analyze(descriptor = descriptor, projectName = projectName)
+        } catch (e: Exception) {
+            throw AnalysisException("Analysis failed: ${e.message}")
+        }
     }
 
     private fun ensureWritableOutputDir(dir: Path) {
