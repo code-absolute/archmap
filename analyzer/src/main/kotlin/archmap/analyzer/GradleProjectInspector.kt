@@ -62,7 +62,7 @@ class GradleProjectInspector {
             }
 
             val build = connection.newBuild()
-                .forTasks("help")
+                .forTasks("archmapCollectModel")
                 .withArguments(args)
                 .setStandardOutput(System.err)
                 .setStandardError(System.err)

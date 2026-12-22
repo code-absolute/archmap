@@ -1,153 +1,96 @@
 import groovy.json.JsonOutput
 
-gradle.projectsEvaluated { Gradle g ->
-    def outputPath = gradle.startParameter.systemPropertiesArgs.get('archmap.output')
-    if (!outputPath) {
-        outputPath = System.getProperty('archmap.output')
-    }
-    if (!outputPath) {
-        throw new GradleException("archmap.output system property is required")
-    }
+gradle.rootProject {
+    tasks.register('archmapCollectModel') {
+        group = 'archmap'
+        description = 'Collects Gradle project model for archmap'
+        doLast {
+            def g = project.gradle
+            def outputPath = g.startParameter.systemPropertiesArgs.get('archmap.output')
+            if (!outputPath) { outputPath = System.getProperty('archmap.output') }
+            if (!outputPath) { throw new GradleException("archmap.output system property is required") }
 
-    def requestedModulesRaw = gradle.startParameter.systemPropertiesArgs.get('archmap.modules')
-    if (!requestedModulesRaw) {
-        requestedModulesRaw = System.getProperty('archmap.modules')
-    }
-    def requestedModules = requestedModulesRaw ? requestedModulesRaw.split(',').collect { it.trim() }.findAll { it } as Set : null
+            def requestedModulesRaw = g.startParameter.systemPropertiesArgs.get('archmap.modules')
+            if (!requestedModulesRaw) { requestedModulesRaw = System.getProperty('archmap.modules') }
+            def requestedModules = requestedModulesRaw ? requestedModulesRaw.split(',').collect { it.trim() }.findAll { it } as Set : null
 
-    def requestedVariant = gradle.startParameter.systemPropertiesArgs.get('archmap.variant')
-    if (!requestedVariant) {
-        requestedVariant = System.getProperty('archmap.variant')
-    }
-    if (!requestedVariant) {
-        requestedVariant = 'debug'
-    }
+            def requestedVariant = g.startParameter.systemPropertiesArgs.get('archmap.variant')
+            if (!requestedVariant) { requestedVariant = System.getProperty('archmap.variant') }
+            if (!requestedVariant) { requestedVariant = 'debug' }
 
-    def modules = []
-    g.rootProject.allprojects.each { p ->
-        if (requestedModules != null && !requestedModules.contains(p.path)) {
-            return
-        }
-
-        def isAndroid = p.plugins.hasPlugin('com.android.application') || p.plugins.hasPlugin('com.android.library')
-        def isJvm = p.plugins.hasPlugin('org.jetbrains.kotlin.jvm') || p.plugins.hasPlugin('java') || p.plugins.hasPlugin('java-library')
-
-        if (isAndroid) {
-            modules.add(collectAndroidModule(p, requestedVariant))
-        } else if (isJvm) {
-            def module = collectJvmModule(p)
-            if (!module.sourceRoots.isEmpty()) {
-                modules.add(module)
+            def modules = []
+            g.rootProject.allprojects.each { p ->
+                if (requestedModules != null && !requestedModules.contains(p.path)) { return }
+                def isAndroid = p.plugins.hasPlugin('com.android.application') || p.plugins.hasPlugin('com.android.library')
+                def isJvm = p.plugins.hasPlugin('org.jetbrains.kotlin.jvm') || p.plugins.hasPlugin('java') || p.plugins.hasPlugin('java-library')
+                if (isAndroid) {
+                    modules.add(collectAndroidModule(p, requestedVariant))
+                } else if (isJvm) {
+                    def module = collectJvmModule(p)
+                    if (!module.sourceRoots.isEmpty()) { modules.add(module) }
+                }
             }
+
+            def descriptor = [schemaVersion: '1.0.0', projectDir: g.rootProject.projectDir.absolutePath, modules: modules]
+            def outFile = new File(outputPath)
+            outFile.parentFile.mkdirs()
+            outFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(descriptor))
         }
     }
-
-    def descriptor = [
-        schemaVersion: '1.0.0',
-        projectDir: g.rootProject.projectDir.absolutePath,
-        modules: modules
-    ]
-
-    def outFile = new File(outputPath)
-    outFile.parentFile.mkdirs()
-    outFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(descriptor))
 }
 
 def collectJvmModule(p) {
     def sourceRoots = []
     def classpath = []
-    def jdkHome = null
+    def jdkHome = System.getProperty('java.home')
     def languageVersion = null
     def apiVersion = null
     def jvmTarget = null
 
-    if (p.extensions.findByName('sourceSets') != null) {
-        def main = p.sourceSets.findByName('main')
+    def sourceSets = p.extensions.findByName('sourceSets')
+    if (sourceSets != null) {
+        def main = sourceSets.findByName('main')
         if (main != null) {
-            main.allSource?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } }
-            try {
-                main.compileClasspath?.files?.each { f -> classpath.add(f.absolutePath) }
-            } catch (Exception ignored) {}
+            try { main.allSource?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } } } catch (Exception ignored) {}
+            try { main.compileClasspath?.files?.each { f -> classpath.add(f.absolutePath) } } catch (Exception ignored) {}
         }
     }
 
     def kotlinExt = p.extensions.findByName('kotlin')
     if (kotlinExt != null) {
         try {
-            if (kotlinExt.hasProperty('jvmToolchain')) {
-                // no-op; jdkHome may come from toolchain service, but avoid hard failure
-            }
-        } catch (Exception ignored) {}
-        try {
             def compilerOptions = kotlinExt.compilerOptions
             if (compilerOptions != null) {
-                if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) {
-                    jvmTarget = compilerOptions.jvmTarget.get().toString()
-                }
-                if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) {
-                    languageVersion = compilerOptions.languageVersion.get().toString()
-                }
-                if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) {
-                    apiVersion = compilerOptions.apiVersion.get().toString()
-                }
+                if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) { jvmTarget = compilerOptions.jvmTarget.get().toString() }
+                if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) { languageVersion = compilerOptions.languageVersion.get().toString() }
+                if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) { apiVersion = compilerOptions.apiVersion.get().toString() }
             }
         } catch (Exception ignored) {}
     }
 
     try {
         def compileKotlin = p.tasks.findByName('compileKotlin')
-        if (compileKotlin != null) {
-            if (compileKotlin.hasProperty('kotlinOptions')) {
-                def opts = compileKotlin.kotlinOptions
-                if (jvmTarget == null && opts.hasProperty('jvmTarget')) { jvmTarget = opts.jvmTarget?.toString() }
-                if (languageVersion == null && opts.hasProperty('languageVersion')) { languageVersion = opts.languageVersion?.toString() }
-                if (apiVersion == null && opts.hasProperty('apiVersion')) { apiVersion = opts.apiVersion?.toString() }
-            }
+        if (compileKotlin != null && compileKotlin.hasProperty('kotlinOptions')) {
+            def opts = compileKotlin.kotlinOptions
+            if (jvmTarget == null && opts.hasProperty('jvmTarget')) { jvmTarget = opts.jvmTarget?.toString() }
+            if (languageVersion == null && opts.hasProperty('languageVersion')) { languageVersion = opts.languageVersion?.toString() }
+            if (apiVersion == null && opts.hasProperty('apiVersion')) { apiVersion = opts.apiVersion?.toString() }
         }
     } catch (Exception ignored) {}
 
-    try {
-        def javaExt = p.extensions.findByName('java')
-        if (javaExt != null && javaExt.hasProperty('toolchain')) {
-            def toolchain = javaExt.toolchain
-            // best effort only
-        }
-    } catch (Exception ignored) {}
+    jvmTarget = normalizeJvmTarget(jvmTarget)
 
-    jdkHome = System.getProperty('java.home')
-
-    return [
-        gradlePath: p.path,
-        kind: 'jvm',
-        variant: null,
-        sourceRoots: sourceRoots.unique(),
-        classpath: classpath.unique(),
-        jdkHome: jdkHome,
-        languageVersion: languageVersion,
-        apiVersion: apiVersion,
-        jvmTarget: jvmTarget
-    ]
+    return [gradlePath: p.path, kind: 'jvm', variant: null, sourceRoots: sourceRoots.unique(), classpath: classpath.unique(), jdkHome: jdkHome, languageVersion: languageVersion, apiVersion: apiVersion, jvmTarget: jvmTarget]
 }
 
 def collectAndroidModule(p, requestedVariant) {
     def androidExt = p.extensions.findByName('android')
-    if (androidExt == null) {
-        throw new GradleException("Android module ${p.path} has no android extension")
-    }
+    if (androidExt == null) { throw new GradleException("Android module ${p.path} has no android extension") }
 
     def variants = []
-    try {
-        if (androidExt.hasProperty('applicationVariants')) {
-            androidExt.applicationVariants.all { v -> variants.add(v.name) }
-        }
-    } catch (Exception ignored) {}
-    try {
-        if (androidExt.hasProperty('libraryVariants')) {
-            androidExt.libraryVariants.all { v -> variants.add(v.name) }
-        }
-    } catch (Exception ignored) {}
+    try { if (androidExt.hasProperty('applicationVariants')) { androidExt.applicationVariants.all { v -> variants.add(v.name) } } } catch (Exception ignored) {}
+    try { if (androidExt.hasProperty('libraryVariants')) { androidExt.libraryVariants.all { v -> variants.add(v.name) } } } catch (Exception ignored) {}
 
-    // Also look for unit test variants names as fallback info; not used for selection.
     def selectedVariant = requestedVariant
     if (!variants.isEmpty() && !variants.contains(selectedVariant)) {
         throw new GradleException("Requested variant '${selectedVariant}' not found for ${p.path}. Available variants: ${variants.unique().sort()}")
@@ -157,49 +100,35 @@ def collectAndroidModule(p, requestedVariant) {
     try {
         def main = androidExt.sourceSets.findByName('main')
         if (main != null) {
-            main.java?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } }
-            if (main.hasProperty('kotlin')) {
-                main.kotlin?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } }
-            }
+            try { main.java?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } } } catch (Exception ignored) {}
+            try { main.kotlin?.srcDirs?.each { dir -> if (dir.exists()) { sourceRoots.add(dir.absolutePath) } } } catch (Exception ignored) {}
         }
     } catch (Exception ignored) {}
 
     def classpath = []
+    try { androidExt.bootClasspath?.each { f -> classpath.add(f.absolutePath) } } catch (Exception ignored) {}
     try {
-        androidExt.bootClasspath?.each { f -> classpath.add(f.absolutePath) }
-    } catch (Exception ignored) {}
-
-    // Try to get variant compile classpath
-    def variantObj = null
-    try {
-        if (androidExt.hasProperty('applicationVariants')) {
-            variantObj = androidExt.applicationVariants.find { it.name == selectedVariant }
-        }
-    } catch (Exception ignored) {}
-    try {
-        if (variantObj == null && androidExt.hasProperty('libraryVariants')) {
-            variantObj = androidExt.libraryVariants.find { it.name == selectedVariant }
+        def components = p.extensions.findByName('androidComponents')
+        if (components != null) {
+            def boot = components.sdkComponents?.bootClasspath
+            if (boot != null) {
+                boot.get().each { f -> classpath.add(f.asFile.absolutePath) }
+            }
         }
     } catch (Exception ignored) {}
 
-    if (variantObj != null) {
+    // Preferred: resolve compile classpath configuration at task execution time.
+    try {
+        def configName = "${selectedVariant}CompileClasspath"
+        def config = p.configurations.findByName(configName)
+        if (config != null) {
+            config.incoming?.artifactView { lenient(true) }?.files?.each { f -> classpath.add(f.absolutePath) }
+        }
+    } catch (Exception ignored) {
         try {
-            def javaCompile = variantObj.hasProperty('javaCompileProvider') ? variantObj.javaCompileProvider.get() : variantObj.javaCompile
-            if (javaCompile != null && javaCompile.hasProperty('classpath')) {
-                javaCompile.classpath?.files?.each { f -> classpath.add(f.absolutePath) }
-            }
-        } catch (Exception ignored) {}
-        try {
-            def compileCp = variantObj.getCompileClasspath(null)
-            compileCp?.files?.each { f -> classpath.add(f.absolutePath) }
-        } catch (Exception ignored) {}
-        try {
-            def kotlinTaskName = "compile${selectedVariant.capitalize()}Kotlin"
-            def kotlinTask = p.tasks.findByName(kotlinTaskName)
-            if (kotlinTask != null && kotlinTask.hasProperty('libraries')) {
-                kotlinTask.libraries?.files?.each { f -> classpath.add(f.absolutePath) }
-            }
-        } catch (Exception ignored) {}
+            def config = p.configurations.findByName("${selectedVariant}CompileClasspath")
+            if (config != null) { config.files.each { f -> classpath.add(f.absolutePath) } }
+        } catch (Exception ignored2) {}
     }
 
     def languageVersion = null
@@ -209,18 +138,11 @@ def collectAndroidModule(p, requestedVariant) {
         def kotlinExt = p.extensions.findByName('kotlin')
         if (kotlinExt != null && kotlinExt.hasProperty('compilerOptions')) {
             def compilerOptions = kotlinExt.compilerOptions
-            if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) {
-                jvmTarget = compilerOptions.jvmTarget.get().toString()
-            }
-            if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) {
-                languageVersion = compilerOptions.languageVersion.get().toString()
-            }
-            if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) {
-                apiVersion = compilerOptions.apiVersion.get().toString()
-            }
+            if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) { jvmTarget = compilerOptions.jvmTarget.get().toString() }
+            if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) { languageVersion = compilerOptions.languageVersion.get().toString() }
+            if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) { apiVersion = compilerOptions.apiVersion.get().toString() }
         }
     } catch (Exception ignored) {}
-
     try {
         def compileTask = p.tasks.findByName("compile${selectedVariant.capitalize()}Kotlin")
         if (compileTask != null && compileTask.hasProperty('kotlinOptions')) {
@@ -231,15 +153,13 @@ def collectAndroidModule(p, requestedVariant) {
         }
     } catch (Exception ignored) {}
 
-    return [
-        gradlePath: p.path,
-        kind: 'android',
-        variant: selectedVariant,
-        sourceRoots: sourceRoots.unique(),
-        classpath: classpath.unique(),
-        jdkHome: System.getProperty('java.home'),
-        languageVersion: languageVersion,
-        apiVersion: apiVersion,
-        jvmTarget: jvmTarget
-    ]
+    jvmTarget = normalizeJvmTarget(jvmTarget)
+    return [gradlePath: p.path, kind: 'android', variant: selectedVariant, sourceRoots: sourceRoots.unique(), classpath: classpath.unique(), jdkHome: System.getProperty('java.home'), languageVersion: languageVersion, apiVersion: apiVersion, jvmTarget: jvmTarget]
+}
+
+def normalizeJvmTarget(value) {
+    if (value == null) { return null }
+    def s = value.toString()
+    if (s.startsWith('JVM_')) { return s.substring(4) }
+    return s
 }
