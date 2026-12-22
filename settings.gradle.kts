@@ -8,6 +8,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
+        maven { url = uri("https://repo.gradle.org/gradle/libs-releases") }
     }
 }
 

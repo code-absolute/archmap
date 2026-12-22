@@ -8,6 +8,8 @@ kotlin {
 
 dependencies {
     implementation(project(":model"))
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.gradle.tooling.api)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)
