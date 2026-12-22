@@ -3,6 +3,8 @@ package archmap.cli
 import archmap.cli.config.ConfigException
 import archmap.cli.config.ConfigLoader
 import archmap.cli.config.LoadedConfig
+import archmap.analyzer.GradleProjectInspectionException
+import archmap.analyzer.GradleProjectInspector
 import archmap.model.ArchitectureDiagram
 import archmap.model.architectureDiagramFromJson
 import archmap.model.toJsonString
@@ -107,8 +109,21 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
             }
         }
 
+        val modules = loadedConfig?.config?.inputs?.modules
+        val variant = loadedConfig?.config?.inputs?.variant
+        val descriptor = try {
+            GradleProjectInspector().inspect(
+                projectDir = repoRoot,
+                modules = modules,
+                variant = variant,
+            )
+        } catch (e: GradleProjectInspectionException) {
+            throw AnalysisException("Failed to inspect Gradle project: ${e.message}", )
+        }
+
         throw AnalysisException(
-            "Analysis is not implemented yet (Milestone 3). Provide inputs.modelFile in config to emit a report from an existing model."
+            "Analysis is not implemented yet (Milestone 3). Gradle model extracted (${descriptor.modules.size} modules). " +
+                "Provide inputs.modelFile in config to emit a report from an existing model."
         )
     }
 
