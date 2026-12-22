@@ -5,7 +5,8 @@ import org.junit.jupiter.api.Test
 
 class SchemaVersionTest {
     @Test
-    fun `schema version is 1_0_0`() {
+    fun `schema constants match v1 contract`() {
         assertThat(SCHEMA_VERSION).isEqualTo("1.0.0")
+        assertThat(DIAGRAM_KIND).isEqualTo("architecture-diagram")
     }
 }
