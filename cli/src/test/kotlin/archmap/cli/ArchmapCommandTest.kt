@@ -1,5 +1,6 @@
 package archmap.cli
 
+import archmap.analyzer.GradleProjectInspectionException
 import com.github.ajalt.clikt.testing.test
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -72,6 +73,18 @@ class ArchmapCommandTest {
 
         assertThat(result.statusCode).isEqualTo(ExitCodes.BAD_INPUT)
         assertThat(result.stderr).contains("Declared coverage report not found")
+    }
+
+    @Test
+    fun `maps missing variant Gradle error to clean message`() {
+        val error = GradleProjectInspectionException(
+            "Failed to extract Gradle model: something",
+            RuntimeException("Requested variant 'release' not found for :app. Available variants: [debug]"),
+        )
+
+        val message = missingVariantMessage(error)
+
+        assertThat(message).isEqualTo("Requested variant 'release' not found for :app. Available variants: [debug]")
     }
 
     private fun minimalModelJson(): String = """

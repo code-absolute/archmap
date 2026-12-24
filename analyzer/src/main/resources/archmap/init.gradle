@@ -58,27 +58,17 @@ def collectJvmModule(p) {
 
     def kotlinExt = p.extensions.findByName('kotlin')
     if (kotlinExt != null) {
-        try {
-            def compilerOptions = kotlinExt.compilerOptions
-            if (compilerOptions != null) {
-                if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) { jvmTarget = compilerOptions.jvmTarget.get().toString() }
-                if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) { languageVersion = compilerOptions.languageVersion.get().toString() }
-                if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) { apiVersion = compilerOptions.apiVersion.get().toString() }
-            }
-        } catch (Exception ignored) {}
+        readCompilerOptions(kotlinExt, { v -> if (jvmTarget == null) { jvmTarget = v } }, { v -> if (languageVersion == null) { languageVersion = v } }, { v -> if (apiVersion == null) { apiVersion = v } })
     }
 
-    try {
-        def compileKotlin = p.tasks.findByName('compileKotlin')
-        if (compileKotlin != null && compileKotlin.hasProperty('kotlinOptions')) {
-            def opts = compileKotlin.kotlinOptions
-            if (jvmTarget == null && opts.hasProperty('jvmTarget')) { jvmTarget = opts.jvmTarget?.toString() }
-            if (languageVersion == null && opts.hasProperty('languageVersion')) { languageVersion = opts.languageVersion?.toString() }
-            if (apiVersion == null && opts.hasProperty('apiVersion')) { apiVersion = opts.apiVersion?.toString() }
-        }
-    } catch (Exception ignored) {}
+    def compileKotlin = p.tasks.findByName('compileKotlin')
+    readTaskCompilerOptions(compileKotlin, { v -> if (jvmTarget == null) { jvmTarget = v } }, { v -> if (languageVersion == null) { languageVersion = v } }, { v -> if (apiVersion == null) { apiVersion = v } })
 
     jvmTarget = normalizeJvmTarget(jvmTarget)
+    languageVersion = normalizeKotlinVersion(languageVersion)
+    apiVersion = normalizeKotlinVersion(apiVersion)
+    if (languageVersion == null) { languageVersion = kotlinCoreMajorMinor(kotlinExt) }
+    if (apiVersion == null) { apiVersion = kotlinCoreMajorMinor(kotlinExt) }
 
     return [gradlePath: p.path, kind: 'jvm', variant: null, sourceRoots: sourceRoots.unique(), classpath: classpath.unique(), jdkHome: jdkHome, languageVersion: languageVersion, apiVersion: apiVersion, jvmTarget: jvmTarget]
 }
@@ -106,16 +96,7 @@ def collectAndroidModule(p, requestedVariant) {
     } catch (Exception ignored) {}
 
     def classpath = []
-    try { androidExt.bootClasspath?.each { f -> classpath.add(f.absolutePath) } } catch (Exception ignored) {}
-    try {
-        def components = p.extensions.findByName('androidComponents')
-        if (components != null) {
-            def boot = components.sdkComponents?.bootClasspath
-            if (boot != null) {
-                boot.get().each { f -> classpath.add(f.asFile.absolutePath) }
-            }
-        }
-    } catch (Exception ignored) {}
+    collectBootClasspath(androidExt, p, classpath)
 
     // Preferred: resolve compile classpath configuration at task execution time.
     try {
@@ -134,32 +115,144 @@ def collectAndroidModule(p, requestedVariant) {
     def languageVersion = null
     def apiVersion = null
     def jvmTarget = null
+
+    def kotlinExt = p.extensions.findByName('kotlin')
+    if (kotlinExt != null) {
+        readCompilerOptions(kotlinExt, { v -> if (jvmTarget == null) { jvmTarget = v } }, { v -> if (languageVersion == null) { languageVersion = v } }, { v -> if (apiVersion == null) { apiVersion = v } })
+    }
+
+    def compileTask = p.tasks.findByName("compile${selectedVariant.capitalize()}Kotlin")
+    readTaskCompilerOptions(compileTask, { v -> if (jvmTarget == null) { jvmTarget = v } }, { v -> if (languageVersion == null) { languageVersion = v } }, { v -> if (apiVersion == null) { apiVersion = v } })
+
+    // Fallback: android.kotlinOptions (old AGP DSL)
     try {
-        def kotlinExt = p.extensions.findByName('kotlin')
-        if (kotlinExt != null && kotlinExt.hasProperty('compilerOptions')) {
-            def compilerOptions = kotlinExt.compilerOptions
-            if (compilerOptions.hasProperty('jvmTarget') && compilerOptions.jvmTarget.present) { jvmTarget = compilerOptions.jvmTarget.get().toString() }
-            if (compilerOptions.hasProperty('languageVersion') && compilerOptions.languageVersion.present) { languageVersion = compilerOptions.languageVersion.get().toString() }
-            if (compilerOptions.hasProperty('apiVersion') && compilerOptions.apiVersion.present) { apiVersion = compilerOptions.apiVersion.get().toString() }
-        }
-    } catch (Exception ignored) {}
-    try {
-        def compileTask = p.tasks.findByName("compile${selectedVariant.capitalize()}Kotlin")
-        if (compileTask != null && compileTask.hasProperty('kotlinOptions')) {
-            def opts = compileTask.kotlinOptions
-            if (jvmTarget == null && opts.hasProperty('jvmTarget')) { jvmTarget = opts.jvmTarget?.toString() }
-            if (languageVersion == null && opts.hasProperty('languageVersion')) { languageVersion = opts.languageVersion?.toString() }
-            if (apiVersion == null && opts.hasProperty('apiVersion')) { apiVersion = opts.apiVersion?.toString() }
+        def ko = androidExt.hasProperty('kotlinOptions') ? androidExt.kotlinOptions : null
+        if (ko != null) {
+            if (jvmTarget == null && ko.hasProperty('jvmTarget')) { jvmTarget = ko.jvmTarget?.toString() }
+            if (languageVersion == null && ko.hasProperty('languageVersion')) { languageVersion = ko.languageVersion?.toString() }
+            if (apiVersion == null && ko.hasProperty('apiVersion')) { apiVersion = ko.apiVersion?.toString() }
         }
     } catch (Exception ignored) {}
 
     jvmTarget = normalizeJvmTarget(jvmTarget)
+    languageVersion = normalizeKotlinVersion(languageVersion)
+    apiVersion = normalizeKotlinVersion(apiVersion)
+    if (languageVersion == null) { languageVersion = kotlinCoreMajorMinor(kotlinExt) }
+    if (apiVersion == null) { apiVersion = kotlinCoreMajorMinor(kotlinExt) }
     return [gradlePath: p.path, kind: 'android', variant: selectedVariant, sourceRoots: sourceRoots.unique(), classpath: classpath.unique(), jdkHome: System.getProperty('java.home'), languageVersion: languageVersion, apiVersion: apiVersion, jvmTarget: jvmTarget]
+}
+
+def collectBootClasspath(androidExt, p, classpath) {
+    try { androidExt.bootClasspath?.each { f -> addFileLike(classpath, f) } } catch (Exception ignored) {}
+    try {
+        def components = p.extensions.findByName('androidComponents')
+        if (components != null) {
+            def boot = components.sdkComponents?.bootClasspath
+            if (boot != null) {
+                def files = boot.get()
+                files.each { f -> addFileLike(classpath, f) }
+            }
+        }
+    } catch (Exception ignored) {}
+}
+
+def addFileLike(classpath, f) {
+    if (f == null) { return }
+    try {
+        if (f.metaClass?.respondsTo(f, 'asFile')) {
+            classpath.add(f.asFile().absolutePath)
+            return
+        }
+    } catch (Exception ignored) {}
+    try {
+        if (f.hasProperty('asFile')) {
+            classpath.add(f.asFile.absolutePath)
+            return
+        }
+    } catch (Exception ignored) {}
+    try {
+        classpath.add(new File(f.toString()).absolutePath)
+    } catch (Exception ignored) {}
+}
+
+def readCompilerOptions(owner, setJvmTarget, setLanguageVersion, setApiVersion) {
+    try {
+        def compilerOptions = owner.hasProperty('compilerOptions') ? owner.compilerOptions : null
+        if (compilerOptions == null) { return }
+        readOptionValue(compilerOptions, 'jvmTarget', setJvmTarget)
+        readOptionValue(compilerOptions, 'languageVersion', setLanguageVersion)
+        readOptionValue(compilerOptions, 'apiVersion', setApiVersion)
+    } catch (Exception ignored) {}
+}
+
+def readTaskCompilerOptions(task, setJvmTarget, setLanguageVersion, setApiVersion) {
+    if (task == null) { return }
+    readCompilerOptions(task, setJvmTarget, setLanguageVersion, setApiVersion)
+    try {
+        if (task.hasProperty('kotlinOptions')) {
+            def opts = task.kotlinOptions
+            if (opts != null) {
+                readStringProperty(opts, 'jvmTarget', setJvmTarget)
+                readStringProperty(opts, 'languageVersion', setLanguageVersion)
+                readStringProperty(opts, 'apiVersion', setApiVersion)
+            }
+        }
+    } catch (Exception ignored) {}
+}
+
+def readOptionValue(options, name, setter) {
+    try {
+        if (!options.hasProperty(name)) { return }
+        def prop = options[name]
+        if (prop == null) { return }
+        if (prop.metaClass?.respondsTo(prop, 'isPresent') && !prop.isPresent()) { return }
+        def value = prop.metaClass?.respondsTo(prop, 'get') ? prop.get() : prop
+        if (value == null) { return }
+        def s = value.toString()
+        if (s != null && !s.isBlank()) { setter(s) }
+    } catch (Exception ignored) {}
+}
+
+def readStringProperty(owner, name, setter) {
+    try {
+        if (!owner.hasProperty(name)) { return }
+        def value = owner[name]
+        if (value == null) { return }
+        def s = value.toString()
+        if (s != null && !s.isBlank()) { setter(s) }
+    } catch (Exception ignored) {}
 }
 
 def normalizeJvmTarget(value) {
     if (value == null) { return null }
     def s = value.toString()
+    if (s.isBlank()) { return null }
     if (s.startsWith('JVM_')) { return s.substring(4) }
     return s
+}
+
+def normalizeKotlinVersion(value) {
+    if (value == null) { return null }
+    def s = value.toString().trim()
+    if (s.isBlank()) { return null }
+    if (s.startsWith('KOTLIN_')) {
+        return s.substring('KOTLIN_'.length()).replace('_', '.')
+    }
+    return s
+}
+
+def kotlinCoreMajorMinor(ext) {
+    try {
+        if (ext == null) { return null }
+        if (!ext.hasProperty('coreLibrariesVersion')) { return null }
+        def v = ext.coreLibrariesVersion
+        if (v == null) { return null }
+        def s = v.toString().trim()
+        if (s.isBlank()) { return null }
+        def parts = s.split('\\.')
+        if (parts.length >= 2) { return parts[0] + '.' + parts[1] }
+        return s
+    } catch (Exception ignored) {
+        return null
+    }
 }

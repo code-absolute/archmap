@@ -119,6 +119,10 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
                 variant = variant,
             )
         } catch (e: GradleProjectInspectionException) {
+            val variantError = missingVariantMessage(e)
+            if (variantError != null) {
+                throw ConfigException(variantError)
+            }
             throw AnalysisException("Failed to inspect Gradle project: ${e.message}")
         }
 
@@ -196,4 +200,16 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
             echo("Warning: could not open HTML report: ${e.message}", err = true)
         }
     }
+
+}
+
+internal fun missingVariantMessage(e: Throwable): String? {
+    val message = generateSequence(e) { it.cause }
+        .mapNotNull { it.message }
+        .firstOrNull { it.contains("Requested variant '") && it.contains("Available variants:") }
+        ?: return null
+    return message.lineSequence()
+        .map { it.trim() }
+        .firstOrNull { it.contains("Requested variant '") && it.contains("Available variants:") }
+        ?: message.trim()
 }
