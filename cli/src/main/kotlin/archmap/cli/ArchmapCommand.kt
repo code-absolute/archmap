@@ -5,6 +5,7 @@ import archmap.cli.config.ConfigLoader
 import archmap.cli.config.LoadedConfig
 import archmap.analyzer.GradleProjectInspectionException
 import archmap.analyzer.GradleProjectInspector
+import archmap.analyzer.LayerOverridesConfig
 import archmap.analyzer.SourceAnalyzer
 import archmap.model.ArchitectureDiagram
 import archmap.model.architectureDiagramFromJson
@@ -127,8 +128,19 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         }
 
         val projectName = repoRoot.fileName?.toString()?.ifBlank { "project" } ?: "project"
+        val layerOverrides = loadedConfig?.config?.layers?.overrides?.let {
+            LayerOverridesConfig(
+                packages = it.packages,
+                types = it.types,
+                modules = it.modules,
+            )
+        } ?: LayerOverridesConfig()
         return try {
-            SourceAnalyzer().analyze(descriptor = descriptor, projectName = projectName)
+            SourceAnalyzer().analyze(
+                descriptor = descriptor,
+                projectName = projectName,
+                layerOverrides = layerOverrides,
+            )
         } catch (e: Exception) {
             throw AnalysisException("Analysis failed: ${e.message}")
         }
