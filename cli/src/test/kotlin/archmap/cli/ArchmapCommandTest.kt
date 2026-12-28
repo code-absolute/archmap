@@ -87,6 +87,79 @@ class ArchmapCommandTest {
         assertThat(message).isEqualTo("Requested variant 'release' not found for :app. Available variants: [debug]")
     }
 
+    @Test
+    fun `no coverage report produces provided 0 and null coverage`() {
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson())
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = ArchmapCommand().test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(0)
+        val json = Files.readString(out.resolve("architecture.json"))
+        assertThat(json).contains("\"provided\": 0")
+        assertThat(json).contains("\"coverage\": null")
+    }
+
+    @Test
+    fun `coverage report is ingested and unmatched entries warn`() {
+        val sourceDir = tempDir.resolve("src")
+        Files.createDirectories(sourceDir)
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson())
+        val report = tempDir.resolve("jacoco.xml")
+        Files.writeString(
+            report,
+            """
+            <report name="test">
+              <package name="com/example">
+                <class name="com/example/Foo" sourcefilename="Foo.kt">
+                  <counter type="LINE" missed="1" covered="3"/>
+                  <counter type="BRANCH" missed="0" covered="2"/>
+                  <counter type="METHOD" missed="0" covered="1"/>
+                </class>
+                <class name="com/example/Unknown" sourcefilename="Unknown.kt">
+                  <counter type="LINE" missed="0" covered="1"/>
+                  <counter type="BRANCH" missed="0" covered="0"/>
+                  <counter type="METHOD" missed="0" covered="1"/>
+                </class>
+              </package>
+            </report>
+            """.trimIndent(),
+        )
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            coverage:
+              reports:
+                - jacoco.xml
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = ArchmapCommand().test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(0)
+        val json = Files.readString(out.resolve("architecture.json"))
+        assertThat(json).contains("\"provided\": 1")
+        assertThat(json).contains("\"covered\": 3")
+        assertThat(json).contains("\"total\": 4")
+        assertThat(result.stderr).contains("Unmatched coverage entry")
+    }
+
     private fun minimalModelJson(): String = """
         {
           "kind": "architecture-diagram",

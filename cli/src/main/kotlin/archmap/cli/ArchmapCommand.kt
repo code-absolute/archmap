@@ -69,7 +69,7 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         val outputDirectory = Path.of(outDirArg ?: ".").toAbsolutePath().normalize()
         ensureWritableOutputDir(outputDirectory)
 
-        val diagram = loadDiagram(repoRoot, loadedConfig)
+        val diagram = loadDiagram(repoRoot, loadedConfig, resolvedCoverage)
         if (diagram.types.isEmpty()) {
             throw AnalysisException("No types found. Check REPO and inputs.modules filters.")
         }
@@ -93,7 +93,11 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         return configured + cli
     }
 
-    private fun loadDiagram(repoRoot: Path, loadedConfig: LoadedConfig?): ArchitectureDiagram {
+    private fun loadDiagram(
+        repoRoot: Path,
+        loadedConfig: LoadedConfig?,
+        coverageReportPaths: List<Path>,
+    ): ArchitectureDiagram {
         val modelFile = loadedConfig?.resolveModelFile()
         if (modelFile != null) {
             if (!Files.exists(modelFile) || !Files.isRegularFile(modelFile)) {
@@ -104,11 +108,20 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
             } catch (e: Exception) {
                 throw ConfigException("inputs.modelFile is not readable: $modelFile (${e.message})")
             }
-            return try {
+            val diagram = try {
                 architectureDiagramFromJson(content)
             } catch (e: Exception) {
                 throw ConfigException("inputs.modelFile is not valid architecture JSON: $modelFile (${e.message})")
             }
+            val coverageResult = archmap.analyzer.CoverageIngestor.ingest(
+                reportPaths = coverageReportPaths,
+                types = diagram.types,
+                sourceRoots = emptyList(),
+            )
+            for (warning in coverageResult.warnings) {
+                echo("Warning: $warning", err = true)
+            }
+            return archmap.analyzer.CoverageIngestor.apply(diagram, coverageResult)
         }
 
         val modules = loadedConfig?.config?.inputs?.modules
@@ -140,6 +153,7 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
                 descriptor = descriptor,
                 projectName = projectName,
                 layerOverrides = layerOverrides,
+                coverageReportPaths = coverageReportPaths,
             )
         } catch (e: Exception) {
             throw AnalysisException("Analysis failed: ${e.message}")
