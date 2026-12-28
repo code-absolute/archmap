@@ -1,5 +1,8 @@
 package archmap.analyzer
 
+import archmap.analyzer.patterns.PatternDetectorRunner
+import archmap.analyzer.patterns.PatternFactCollector
+import archmap.analyzer.patterns.TypeFacts
 import archmap.model.ArchitectureDiagram
 import archmap.model.CoverageReports
 import archmap.model.DiagramLayout
@@ -35,6 +38,7 @@ import org.jetbrains.kotlin.config.LanguageVersionSettingsImpl
 import org.jetbrains.kotlin.platform.jvm.JvmPlatforms
 import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtClassOrObject
+import org.jetbrains.kotlin.psi.KtDeclaration
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtObjectDeclaration
@@ -183,6 +187,7 @@ class SourceAnalyzer {
 
         val knownIds = byId.keys
         val typeNodes = mutableListOf<TypeNode>()
+        val factsById = linkedMapOf<String, TypeFacts>()
         val edgeAccumulator = linkedMapOf<Pair<String, String>, EdgeCountsAccumulator>()
 
         for (entry in byId.values) {
@@ -190,9 +195,10 @@ class SourceAnalyzer {
             val externalSupertypes = mutableListOf<ExternalSupertype>()
             val declaration = entry.declaration
             if (declaration != null) {
+                factsById[node.id] = PatternFactCollector.collect(declaration)
                 analyze(declaration) {
-                    val symbol = declaration.symbol as? KaClassSymbol
-                    if (symbol != null) {
+                    val symbol = declaration.symbol
+                    if (symbol is KaClassSymbol) {
                         for (superType in symbol.superTypes) {
                             val classId = (superType as? KaClassType)?.classId?.asSingleFqName()?.asString()
                             if (classId == null) continue
@@ -212,6 +218,14 @@ class SourceAnalyzer {
                         collectReferenceEdgesFromScope(
                             constructors = symbol.declaredMemberScope.constructors.toList(),
                             callables = symbol.declaredMemberScope.callables.toList(),
+                            sourceId = node.id,
+                            knownIds = knownIds,
+                            edges = edgeAccumulator,
+                        )
+                    } else if (symbol is KaNamedFunctionSymbol) {
+                        collectReferenceEdgesFromScope(
+                            constructors = emptyList(),
+                            callables = listOf(symbol),
                             sourceId = node.id,
                             knownIds = knownIds,
                             edges = edgeAccumulator,
@@ -237,7 +251,7 @@ class SourceAnalyzer {
         for (warning in coverageResult.warnings) {
             System.err.println("Warning: $warning")
         }
-        val diagram = ArchitectureDiagram(
+        val baseDiagram = ArchitectureDiagram(
             generator = GeneratorInfo(name = "archmap", version = "0.1.0"),
             project = Project(name = projectName, analyzedAt = Instant.now().toString()),
             coverageReports = CoverageReports(provided = 0),
@@ -248,7 +262,14 @@ class SourceAnalyzer {
             patterns = emptyList(),
             layout = DiagramLayout(),
         )
-        return CoverageIngestor.apply(diagram, coverageResult)
+        val detection = PatternDetectorRunner().detect(
+            diagram = baseDiagram,
+            facts = factsById,
+        )
+        return CoverageIngestor.apply(
+            baseDiagram.copy(types = detection.types, patterns = detection.patterns),
+            coverageResult,
+        )
     }
 
     private fun collectType(
@@ -347,7 +368,7 @@ class SourceAnalyzer {
                     coverage = null,
                     roles = emptyList(),
                 ),
-                declaration = null,
+                declaration = function,
             )
         }
     }
@@ -564,7 +585,7 @@ class SourceAnalyzer {
 
 private data class CollectedType(
     val node: TypeNode,
-    val declaration: KtClassOrObject?,
+    val declaration: KtDeclaration?,
 )
 
 private enum class EdgeKind { EXTENDS, IMPLEMENTS, FIELD, PARAMETER, RETURN }
