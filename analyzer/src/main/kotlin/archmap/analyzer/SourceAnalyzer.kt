@@ -49,10 +49,11 @@ class SourceAnalyzer {
         descriptor: GradleModelDescriptor,
         projectName: String,
         layerOverrides: LayerOverridesConfig = LayerOverridesConfig(),
+        coverageReportPaths: List<Path> = emptyList(),
     ): ArchitectureDiagram {
         val disposable = Disposer.newDisposable("archmap-analysis")
         try {
-            return analyzeWithDisposable(descriptor, projectName, layerOverrides, disposable)
+            return analyzeWithDisposable(descriptor, projectName, layerOverrides, coverageReportPaths, disposable)
         } finally {
             Disposer.dispose(disposable)
         }
@@ -62,6 +63,7 @@ class SourceAnalyzer {
         descriptor: GradleModelDescriptor,
         projectName: String,
         layerOverrides: LayerOverridesConfig,
+        coverageReportPaths: List<Path>,
         disposable: Disposable,
     ): ArchitectureDiagram {
         val session = buildStandaloneAnalysisAPISession(disposable) {
@@ -225,17 +227,28 @@ class SourceAnalyzer {
             .map { (key, counts) -> counts.toEdge(source = key.first, target = key.second) }
             .sortedWith(compareBy({ it.source }, { it.target }))
 
-        return ArchitectureDiagram(
+        val sortedTypes = typeNodes.sortedBy { it.id }
+        val sourceRoots = descriptor.modules.flatMap { module -> module.sourceRoots.map(Path::of) }
+        val coverageResult = CoverageIngestor.ingest(
+            reportPaths = coverageReportPaths,
+            types = sortedTypes,
+            sourceRoots = sourceRoots,
+        )
+        for (warning in coverageResult.warnings) {
+            System.err.println("Warning: $warning")
+        }
+        val diagram = ArchitectureDiagram(
             generator = GeneratorInfo(name = "archmap", version = "0.1.0"),
             project = Project(name = projectName, analyzedAt = Instant.now().toString()),
             coverageReports = CoverageReports(provided = 0),
             modules = modules,
             layers = DEFAULT_LAYERS.map { Layer(id = it.id, name = layerDisplayName(it.id), order = it.order) },
-            types = typeNodes.sortedBy { it.id },
+            types = sortedTypes,
             edges = edges,
             patterns = emptyList(),
             layout = DiagramLayout(),
         )
+        return CoverageIngestor.apply(diagram, coverageResult)
     }
 
     private fun collectType(
