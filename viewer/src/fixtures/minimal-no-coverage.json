@@ -1,0 +1,96 @@
+{
+  "kind": "architecture-diagram",
+  "schemaVersion": "1.0.0",
+  "generator": {
+    "name": "archmap",
+    "version": "0.1.0"
+  },
+  "project": {
+    "name": "RokuCast",
+    "analyzedAt": "2026-12-22T00:00:00Z"
+  },
+  "coverageReports": {
+    "provided": 0
+  },
+  "modules": [
+    {
+      "id": ":app",
+      "name": "app",
+      "dir": "app"
+    }
+  ],
+  "layers": [
+    {
+      "id": "ui",
+      "name": "UI",
+      "order": 0,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "unclassified",
+      "name": "Unclassified",
+      "order": 99,
+      "color": null,
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "id": "com.example.ui.HomeScreen",
+      "name": "HomeScreen",
+      "kind": "COMPOSABLE_FUNCTION",
+      "moduleId": ":app",
+      "packageName": "com.example.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "app/src/main/kotlin/com/example/ui/HomeScreen.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "view"
+      ]
+    },
+    {
+      "id": "com.example.ui.HomeViewModel",
+      "name": "HomeViewModel",
+      "kind": "CLASS",
+      "moduleId": ":app",
+      "packageName": "com.example.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "app/src/main/kotlin/com/example/ui/HomeViewModel.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "view-model"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "com.example.ui.HomeScreen->com.example.ui.HomeViewModel",
+      "source": "com.example.ui.HomeScreen",
+      "target": "com.example.ui.HomeViewModel",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    }
+  ],
+  "patterns": [],
+  "layout": {
+    "engine": "elk-layered",
+    "nodes": {},
+    "groups": {},
+    "edgeRoutes": {}
+  }
+}

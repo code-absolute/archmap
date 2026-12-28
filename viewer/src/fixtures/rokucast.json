@@ -1,0 +1,4330 @@
+{
+  "kind": "architecture-diagram",
+  "schemaVersion": "1.0.0",
+  "generator": {
+    "name": "archmap",
+    "version": "0.1.0"
+  },
+  "project": {
+    "name": "RokuCast",
+    "analyzedAt": "2026-12-28T16:11:48.912159Z"
+  },
+  "coverageReports": {
+    "provided": 0
+  },
+  "modules": [
+    {
+      "id": ":app",
+      "name": "app",
+      "dir": "app"
+    },
+    {
+      "id": ":core",
+      "name": "core",
+      "dir": "core"
+    },
+    {
+      "id": ":infrastructure",
+      "name": "infrastructure",
+      "dir": "infrastructure"
+    },
+    {
+      "id": ":feature:cast",
+      "name": "feature:cast",
+      "dir": "feature/cast"
+    }
+  ],
+  "layers": [
+    {
+      "id": "ui",
+      "name": "UI",
+      "order": 0,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "domain",
+      "name": "Domain",
+      "order": 1,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "order": 2,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "di",
+      "name": "DI",
+      "order": 3,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "order": 4,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "order": 5,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "unclassified",
+      "name": "Unclassified",
+      "order": 99,
+      "color": null,
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "id": "tech.codeabsolute.rokucast.MainActivity",
+      "name": "MainActivity",
+      "kind": "CLASS",
+      "moduleId": ":app",
+      "packageName": "tech.codeabsolute.rokucast",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "unclassified",
+      "filePath": "app/src/main/java/tech/codeabsolute/rokucast/MainActivity.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "view"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.RokuCastApplication",
+      "name": "RokuCastApplication",
+      "kind": "CLASS",
+      "moduleId": ":app",
+      "packageName": "tech.codeabsolute.rokucast",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "unclassified",
+      "filePath": "app/src/main/java/tech/codeabsolute/rokucast/RokuCastApplication.kt",
+      "externalSupertypes": [
+        {
+          "name": "android.app.Application",
+          "relation": "EXTENDS"
+        }
+      ],
+      "coverage": null,
+      "roles": [
+        "app-entry-point"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.CrashReporter",
+      "name": "CrashReporter",
+      "kind": "INTERFACE",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/CrashReporter.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.Mapper",
+      "name": "Mapper",
+      "kind": "INTERFACE",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/Mapper.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState",
+      "name": "ScreenState",
+      "kind": "INTERFACE",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/ScreenState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "ui-state"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Error",
+      "name": "Error",
+      "kind": "CLASS",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": "tech.codeabsolute.rokucast.core.ScreenState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/ScreenState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Loading",
+      "name": "Loading",
+      "kind": "OBJECT",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": "tech.codeabsolute.rokucast.core.ScreenState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/ScreenState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Success",
+      "name": "Success",
+      "kind": "CLASS",
+      "moduleId": ":core",
+      "packageName": "tech.codeabsolute.rokucast.core",
+      "outerTypeId": "tech.codeabsolute.rokucast.core.ScreenState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "core",
+      "filePath": "core/src/main/kotlin/tech/codeabsolute/rokucast/core/ScreenState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+      "name": "RokuIpLocalDataSourceImpl",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/datasource/local/RokuIpLocalDataSourceImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl.Companion",
+      "name": "Companion",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+      "isCompanion": true,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/datasource/local/RokuIpLocalDataSourceImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "name": "RokuRemoteDataSourceImpl",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/datasource/remote/RokuRemoteDataSourceImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl.Companion",
+      "name": "Companion",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "isCompanion": true,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/datasource/remote/RokuRemoteDataSourceImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+      "name": "RokuService",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/datasource/remote/RokuService.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "name": "RokuCastRepositoryImpl",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.data.repository",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/data/repository/RokuCastRepositoryImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "repository-impl"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule",
+      "name": "CastNetworkModule",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/di/CastNetworkModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "name": "DataModule",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/di/DataModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule",
+      "name": "ResourcesModule",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/di/ResourcesModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "name": "RokuIpLocalDataSource",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.datasource",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/datasource/RokuIpLocalDataSource.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "name": "RokuRemoteDataSource",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.datasource",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/datasource/RokuRemoteDataSource.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "name": "CastOutcome",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp",
+      "name": "NoRokuIp",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound",
+      "name": "NoVideoFound",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected",
+      "name": "RokuRejected",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent",
+      "name": "Sent",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Unreachable",
+      "name": "Unreachable",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastOutcome.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "name": "CastRequest",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/CastRequest.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "name": "ResultState",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/ResultState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Error",
+      "name": "Error",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/ResultState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Loading",
+      "name": "Loading",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/ResultState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Success",
+      "name": "Success",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/ResultState.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.RokuRejectedException",
+      "name": "RokuRejectedException",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.model",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/model/RokuRejectedException.kt",
+      "externalSupertypes": [
+        {
+          "name": "java.lang.Exception",
+          "relation": "EXTENDS"
+        }
+      ],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "name": "RokuCastRepository",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.repository",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "data",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/repository/RokuCastRepository.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "repository"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "name": "CastVideoUseCase",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/CastVideoUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "use-case"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Companion",
+      "name": "Companion",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "isCompanion": true,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/CastVideoUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Input",
+      "name": "Input",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/CastVideoUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase",
+      "name": "FlowUseCase",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/FlowUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "use-case"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+      "name": "ObserveRokuIpUseCase",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/ObserveRokuIpUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "use-case"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "name": "SaveRokuIpUseCase",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/SaveRokuIpUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "use-case"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase.Companion",
+      "name": "Companion",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "isCompanion": true,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/SaveRokuIpUseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+      "name": "UseCase",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.domain.usecase",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "domain",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/domain/usecase/UseCase.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "use-case"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.PendingCast",
+      "name": "PendingCast",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreen.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "name": "RokuCastEvent",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "ui-intent"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested",
+      "name": "CastRequested",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied",
+      "name": "LocalNetworkPermissionDenied",
+      "kind": "OBJECT",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged",
+      "name": "RokuIpChanged",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen",
+      "name": "RokuCastScreen",
+      "kind": "COMPOSABLE_FUNCTION",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreen.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "view"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "name": "RokuCastScreenMapper",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreenMapper.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapperInput",
+      "name": "RokuCastScreenMapperInput",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreenMapper.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "name": "RokuCastScreenResourcesProvider",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreenResourcesProvider.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl",
+      "name": "RokuCastScreenResourcesProviderImpl",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreenResourcesProviderImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "name": "RokuCastScreenViewModel",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastScreenViewModel.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "mvi-store",
+        "view-model"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "name": "RokuCastUiEvent",
+      "kind": "INTERFACE",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastUiEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "ui-intent"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent.ShowMessage",
+      "name": "ShowMessage",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastUiEvent.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel",
+      "name": "RokuCastUiModel",
+      "kind": "CLASS",
+      "moduleId": ":feature:cast",
+      "packageName": "tech.codeabsolute.rokucast.feature.cast.ui",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "feature/cast/src/main/java/tech/codeabsolute/rokucast/feature/cast/ui/RokuCastUiModel.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "ui-state"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.DispatchersModule",
+      "name": "DispatchersModule",
+      "kind": "OBJECT",
+      "moduleId": ":infrastructure",
+      "packageName": "tech.codeabsolute.rokucast.infrastructure.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "infrastructure/src/main/java/tech/codeabsolute/rokucast/infrastructure/di/DispatchersModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule",
+      "name": "InfrastructureModule",
+      "kind": "CLASS",
+      "moduleId": ":infrastructure",
+      "packageName": "tech.codeabsolute.rokucast.infrastructure.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "infrastructure/src/main/java/tech/codeabsolute/rokucast/infrastructure/di/InfrastructureModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.IoDispatcher",
+      "name": "IoDispatcher",
+      "kind": "ANNOTATION_CLASS",
+      "moduleId": ":infrastructure",
+      "packageName": "tech.codeabsolute.rokucast.infrastructure.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "infrastructure/src/main/java/tech/codeabsolute/rokucast/infrastructure/di/DispatchersModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.NetworkModule",
+      "name": "NetworkModule",
+      "kind": "OBJECT",
+      "moduleId": ":infrastructure",
+      "packageName": "tech.codeabsolute.rokucast.infrastructure.di",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "di",
+      "filePath": "infrastructure/src/main/java/tech/codeabsolute/rokucast/infrastructure/di/NetworkModule.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": [
+        "di-module"
+      ]
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl",
+      "name": "CrashReporterImpl",
+      "kind": "CLASS",
+      "moduleId": ":infrastructure",
+      "packageName": "tech.codeabsolute.rokucast.infrastructure.reporting",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "platform",
+      "filePath": "infrastructure/src/main/java/tech/codeabsolute/rokucast/infrastructure/reporting/CrashReporterImpl.kt",
+      "externalSupertypes": [],
+      "coverage": null,
+      "roles": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Error->tech.codeabsolute.rokucast.core.ScreenState",
+      "source": "tech.codeabsolute.rokucast.core.ScreenState.Error",
+      "target": "tech.codeabsolute.rokucast.core.ScreenState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Loading->tech.codeabsolute.rokucast.core.ScreenState",
+      "source": "tech.codeabsolute.rokucast.core.ScreenState.Loading",
+      "target": "tech.codeabsolute.rokucast.core.ScreenState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.core.ScreenState.Success->tech.codeabsolute.rokucast.core.ScreenState",
+      "source": "tech.codeabsolute.rokucast.core.ScreenState.Success",
+      "target": "tech.codeabsolute.rokucast.core.ScreenState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.core.CrashReporter",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "target": "tech.codeabsolute.rokucast.core.CrashReporter",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "source": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl",
+      "source": "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Unreachable->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Unreachable",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Error->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Error",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Loading->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Loading",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Success->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Success",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Input",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Input",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.core.Mapper",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "target": "tech.codeabsolute.rokucast.core.Mapper",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.core.ScreenState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "target": "tech.codeabsolute.rokucast.core.ScreenState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapperInput",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapperInput",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.core.ScreenState",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.core.ScreenState",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 2
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 1,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent.ShowMessage->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "source": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent.ShowMessage",
+      "target": "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule->tech.codeabsolute.rokucast.core.CrashReporter",
+      "source": "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule",
+      "target": "tech.codeabsolute.rokucast.core.CrashReporter",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 1
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule->tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl",
+      "source": "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule",
+      "target": "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 0,
+        "FIELD": 0,
+        "PARAMETER": 1,
+        "RETURN": 0
+      },
+      "count": 1
+    },
+    {
+      "id": "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl->tech.codeabsolute.rokucast.core.CrashReporter",
+      "source": "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl",
+      "target": "tech.codeabsolute.rokucast.core.CrashReporter",
+      "counts": {
+        "EXTENDS": 0,
+        "IMPLEMENTS": 1,
+        "FIELD": 0,
+        "PARAMETER": 0,
+        "RETURN": 0
+      },
+      "count": 1
+    }
+  ],
+  "patterns": [
+    {
+      "id": "clean-architecture::feature:cast",
+      "pattern": "clean-architecture",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+        "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+        "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+        "tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase",
+        "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase",
+        "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase",
+        "tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel"
+      ],
+      "evidence": [
+        {
+          "kind": "LAYER",
+          "summary": "domain band present",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome",
+            "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp",
+            "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound",
+            "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected",
+            "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent"
+          ]
+        },
+        {
+          "kind": "LAYER",
+          "summary": "data band present",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl.Companion",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl.Companion",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService"
+          ]
+        },
+        {
+          "kind": "LAYER",
+          "summary": "ui band present",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.PendingCast",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "Core bands present with no dependency-direction violations",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+            "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+            "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase",
+            "tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase",
+            "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di:tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule",
+      "pattern": "di",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService",
+        "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "summary": "@Module on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule"
+          ]
+        },
+        {
+          "kind": "ANNOTATION",
+          "summary": "@InstallIn on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "DI module references bound or provided types",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di:tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+      "pattern": "di",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+        "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+        "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+        "tech.codeabsolute.rokucast.feature.cast.di.DataModule",
+        "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+        "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+        "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "summary": "@Module on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.DataModule"
+          ]
+        },
+        {
+          "kind": "ANNOTATION",
+          "summary": "@InstallIn on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.DataModule"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "DI module references bound or provided types",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+            "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource",
+            "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource",
+            "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "Referenced types use @Inject constructor",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl",
+            "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di:tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule",
+      "pattern": "di",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "summary": "@Module on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule"
+          ]
+        },
+        {
+          "kind": "ANNOTATION",
+          "summary": "@InstallIn on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "DI module references bound or provided types",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "Referenced types use @Inject constructor",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di:tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule",
+      "pattern": "di",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.core.CrashReporter",
+        "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule",
+        "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "summary": "@Module on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule"
+          ]
+        },
+        {
+          "kind": "ANNOTATION",
+          "summary": "@InstallIn on DI module",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "DI module references bound or provided types",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.core.CrashReporter",
+            "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "Referenced types use @Inject constructor",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvi:tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "pattern": "mvi",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.core.ScreenState",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel"
+      ],
+      "evidence": [
+        {
+          "kind": "STATE_HOLDER",
+          "summary": "Store exposes UI state",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.core.ScreenState",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "Store has intent dispatch method",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "Store references UI intents",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent"
+          ]
+        },
+        {
+          "kind": "SUPERTYPE",
+          "summary": "Store extends ViewModel",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "View references store",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvvm:tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+      "pattern": "mvvm",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.core.ScreenState",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel",
+        "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "summary": "@HiltViewModel on ViewModel",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel"
+          ]
+        },
+        {
+          "kind": "SUPERTYPE",
+          "summary": "Extends ViewModel or AndroidViewModel",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel"
+          ]
+        },
+        {
+          "kind": "STATE_HOLDER",
+          "summary": "ViewModel holds UI state",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.core.ScreenState",
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel"
+          ]
+        },
+        {
+          "kind": "EDGE",
+          "summary": "View references ViewModel",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen"
+          ]
+        },
+        {
+          "kind": "STRUCTURE",
+          "summary": "View obtains ViewModel via hiltViewModel() or viewModel()",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repository:tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository",
+      "pattern": "repository",
+      "confidence": "HIGH",
+      "participants": [
+        "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+        "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository"
+      ],
+      "evidence": [
+        {
+          "kind": "SUPERTYPE",
+          "summary": "Implements repository port",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl",
+            "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository"
+          ]
+        },
+        {
+          "kind": "NAMING",
+          "summary": "Port named *Repository or *Repo",
+          "typeIds": [
+            "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository"
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "engine": "elk-layered",
+    "nodes": {
+      "tech.codeabsolute.rokucast.MainActivity": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.RokuCastApplication": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.CrashReporter": {
+        "x": 1076.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.Mapper": {
+        "x": 816.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState": {
+        "x": 165.0,
+        "y": 138.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState.Error": {
+        "x": 296.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState.Loading": {
+        "x": 556.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState.Success": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl.Companion": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl.Companion": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService": {
+        "x": 374.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule": {
+        "x": 544.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource": {
+        "x": 24.0,
+        "y": 54.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource": {
+        "x": 284.0,
+        "y": 54.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "x": 302.1428571428571,
+        "y": 148.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp": {
+        "x": 285.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound": {
+        "x": 545.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected": {
+        "x": 805.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent": {
+        "x": 1065.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Unreachable": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "x": 2117.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "x": 1466.0,
+        "y": 148.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Error": {
+        "x": 1597.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Loading": {
+        "x": 1857.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Success": {
+        "x": 1325.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.RokuRejectedException": {
+        "x": 2377.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase": {
+        "x": 804.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Companion": {
+        "x": 544.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Input": {
+        "x": 714.0,
+        "y": 148.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase": {
+        "x": 1015.0,
+        "y": 148.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase": {
+        "x": 1105.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase.Companion": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase": {
+        "x": 364.0,
+        "y": 148.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.PendingCast": {
+        "x": 1792.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent": {
+        "x": 96.0,
+        "y": 282.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested": {
+        "x": 284.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied": {
+        "x": 544.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged": {
+        "x": 24.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen": {
+        "x": 804.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper": {
+        "x": 804.0,
+        "y": 282.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapperInput": {
+        "x": 959.0,
+        "y": 386.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider": {
+        "x": 1531.0,
+        "y": 282.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl": {
+        "x": 1531.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel": {
+        "x": 804.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent": {
+        "x": 1231.0,
+        "y": 282.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent.ShowMessage": {
+        "x": 1271.0,
+        "y": 128.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel": {
+        "x": 650.0,
+        "y": 386.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.DispatchersModule": {
+        "x": 284.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule": {
+        "x": 544.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.IoDispatcher": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.NetworkModule": {
+        "x": 804.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      },
+      "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl": {
+        "x": 24.0,
+        "y": 24.0,
+        "width": 240.0,
+        "height": 84.0
+      }
+    },
+    "groups": {
+      "layer:core": {
+        "x": 795.0,
+        "y": 2990.0,
+        "width": 1420.0,
+        "height": 361.0
+      },
+      "layer:data": {
+        "x": 1807.0,
+        "y": 1578.0,
+        "width": 2053.0,
+        "height": 648.0
+      },
+      "layer:di": {
+        "x": 95.0,
+        "y": 2341.0,
+        "width": 1976.0,
+        "height": 217.0
+      },
+      "layer:domain": {
+        "x": 55.0,
+        "y": 741.0,
+        "width": 3825.0,
+        "height": 717.0
+      },
+      "layer:platform": {
+        "x": 1403.0,
+        "y": 2678.0,
+        "width": 368.0,
+        "height": 222.0
+      },
+      "layer:ui": {
+        "x": 2381.0,
+        "y": 47.0,
+        "width": 2136.0,
+        "height": 584.0
+      },
+      "layer:unclassified": {
+        "x": 12.0,
+        "y": 3431.0,
+        "width": 628.0,
+        "height": 212.0
+      },
+      "package:core::core:tech.codeabsolute.rokucast.core": {
+        "x": 40.0,
+        "y": 75.0,
+        "width": 1340.0,
+        "height": 246.0
+      },
+      "package:data::feature:cast:tech.codeabsolute.rokucast.feature.cast.data.datasource.local": {
+        "x": 1123.0,
+        "y": 127.0,
+        "width": 548.0,
+        "height": 132.0
+      },
+      "package:data::feature:cast:tech.codeabsolute.rokucast.feature.cast.data.datasource.remote": {
+        "x": 465.0,
+        "y": 75.0,
+        "width": 638.0,
+        "height": 236.0
+      },
+      "package:data::feature:cast:tech.codeabsolute.rokucast.feature.cast.data.repository": {
+        "x": 1725.0,
+        "y": 161.66666666666669,
+        "width": 288.0,
+        "height": 132.0
+      },
+      "package:data::feature:cast:tech.codeabsolute.rokucast.feature.cast.domain.datasource": {
+        "x": 370.0,
+        "y": 441.0,
+        "width": 548.0,
+        "height": 162.0
+      },
+      "package:data::feature:cast:tech.codeabsolute.rokucast.feature.cast.domain.repository": {
+        "x": 62.0,
+        "y": 449.57142857142856,
+        "width": 288.0,
+        "height": 132.0
+      },
+      "package:di::feature:cast:tech.codeabsolute.rokucast.feature.cast.di": {
+        "x": 40.0,
+        "y": 40.0,
+        "width": 808.0,
+        "height": 132.0
+      },
+      "package:di::infrastructure:tech.codeabsolute.rokucast.infrastructure.di": {
+        "x": 868.0,
+        "y": 40.0,
+        "width": 1068.0,
+        "height": 132.0
+      },
+      "package:domain::feature:cast:tech.codeabsolute.rokucast.feature.cast.domain.model": {
+        "x": 73.0,
+        "y": 421.0,
+        "width": 2641.0,
+        "height": 256.0
+      },
+      "package:domain::feature:cast:tech.codeabsolute.rokucast.feature.cast.domain.usecase": {
+        "x": 2361.0,
+        "y": 45.0,
+        "width": 1369.0,
+        "height": 256.0
+      },
+      "package:platform::infrastructure:tech.codeabsolute.rokucast.infrastructure.reporting": {
+        "x": 40.0,
+        "y": 45.0,
+        "width": 288.0,
+        "height": 132.0
+      },
+      "package:ui::feature:cast:tech.codeabsolute.rokucast.feature.cast.ui": {
+        "x": 40.0,
+        "y": 45.0,
+        "width": 2056.0,
+        "height": 494.0
+      },
+      "package:unclassified::app:tech.codeabsolute.rokucast": {
+        "x": 40.0,
+        "y": 40.0,
+        "width": 548.0,
+        "height": 132.0
+      },
+      "root": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 4529.0,
+        "height": 3655.0
+      }
+    },
+    "edgeRoutes": {
+      "tech.codeabsolute.rokucast.core.ScreenState.Error->tech.codeabsolute.rokucast.core.ScreenState": {
+        "sections": [
+          {
+            "startX": 416.0,
+            "startY": 108.0,
+            "endX": 325.0,
+            "endY": 138.0,
+            "bendPoints": [
+              {
+                "x": 416.0,
+                "y": 118.0
+              },
+              {
+                "x": 325.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState.Loading->tech.codeabsolute.rokucast.core.ScreenState": {
+        "sections": [
+          {
+            "startX": 676.0,
+            "startY": 108.0,
+            "endX": 365.0,
+            "endY": 138.0,
+            "bendPoints": [
+              {
+                "x": 676.0,
+                "y": 128.0
+              },
+              {
+                "x": 365.0,
+                "y": 128.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.core.ScreenState.Success->tech.codeabsolute.rokucast.core.ScreenState": {
+        "sections": [
+          {
+            "startX": 144.0,
+            "startY": 108.0,
+            "endX": 205.0,
+            "endY": 138.0,
+            "bendPoints": [
+              {
+                "x": 144.0,
+                "y": 118.0
+              },
+              {
+                "x": 205.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource": {
+        "sections": [
+          {
+            "startX": 1527.0,
+            "startY": 235.0,
+            "endX": 514.0,
+            "endY": 495.0,
+            "bendPoints": [
+              {
+                "x": 1527.0,
+                "y": 386.0
+              },
+              {
+                "x": 514.0,
+                "y": 386.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.core.CrashReporter": {
+        "sections": [
+          {
+            "startX": 2392.0,
+            "startY": 1761.0,
+            "endX": 2091.0,
+            "endY": 3089.0,
+            "bendPoints": [
+              {
+                "x": 2392.0,
+                "y": 1914.0
+              },
+              {
+                "x": 1858.0,
+                "y": 1914.0
+              },
+              {
+                "x": 1858.0,
+                "y": 2301.0
+              },
+              {
+                "x": 2091.0,
+                "y": 2301.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService": {
+        "sections": [
+          {
+            "startX": 216.0,
+            "startY": 108.0,
+            "endX": 454.0,
+            "endY": 128.0,
+            "bendPoints": [
+              {
+                "x": 216.0,
+                "y": 118.0
+              },
+              {
+                "x": 454.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource": {
+        "sections": [
+          {
+            "startX": 633.0,
+            "startY": 183.0,
+            "endX": 714.0,
+            "endY": 495.0,
+            "bendPoints": [
+              {
+                "x": 633.0,
+                "y": 366.0
+              },
+              {
+                "x": 504.0,
+                "y": 366.0
+              },
+              {
+                "x": 504.0,
+                "y": 485.0
+              },
+              {
+                "x": 714.0,
+                "y": 485.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "sections": [
+          {
+            "startX": 2344.0,
+            "startY": 1761.0,
+            "endX": 2325.0,
+            "endY": 1186.0,
+            "bendPoints": [
+              {
+                "x": 2344.0,
+                "y": 1904.0
+              },
+              {
+                "x": 1847.0,
+                "y": 1904.0
+              },
+              {
+                "x": 1847.0,
+                "y": 2291.0
+              },
+              {
+                "x": 3910.0,
+                "y": 2291.0
+              },
+              {
+                "x": 3910.0,
+                "y": 696.0
+              },
+              {
+                "x": 3817.0,
+                "y": 696.0
+              },
+              {
+                "x": 3817.0,
+                "y": 1127.0
+              },
+              {
+                "x": 2325.0,
+                "y": 1127.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource": {
+        "sections": [
+          {
+            "startX": 1869.0,
+            "startY": 269.6666666666667,
+            "endX": 574.0,
+            "endY": 494.99999999999994,
+            "bendPoints": [
+              {
+                "x": 1869.0,
+                "y": 415.99999999999994
+              },
+              {
+                "x": 784.0,
+                "y": 415.99999999999994
+              },
+              {
+                "x": 784.0,
+                "y": 474.99999999999994
+              },
+              {
+                "x": 574.0,
+                "y": 474.99999999999994
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource": {
+        "sections": [
+          {
+            "startX": 1909.0,
+            "startY": 269.6666666666667,
+            "endX": 834.0,
+            "endY": 494.99999999999994,
+            "bendPoints": [
+              {
+                "x": 1909.0,
+                "y": 425.99999999999994
+              },
+              {
+                "x": 834.0,
+                "y": 425.99999999999994
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "sections": [
+          {
+            "startX": 3636.0,
+            "startY": 1847.6666666666667,
+            "endX": 2365.0,
+            "endY": 1186.0,
+            "bendPoints": [
+              {
+                "x": 3636.0,
+                "y": 2251.0
+              },
+              {
+                "x": 3890.0,
+                "y": 2251.0
+              },
+              {
+                "x": 3890.0,
+                "y": 716.0
+              },
+              {
+                "x": 3839.0,
+                "y": 716.0
+              },
+              {
+                "x": 3839.0,
+                "y": 1137.0
+              },
+              {
+                "x": 2365.0,
+                "y": 1137.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "sections": [
+          {
+            "startX": 3756.0,
+            "startY": 1847.6666666666667,
+            "endX": 1674.0,
+            "endY": 1310.0,
+            "bendPoints": [
+              {
+                "x": 3756.0,
+                "y": 2261.0
+              },
+              {
+                "x": 3900.0,
+                "y": 2261.0
+              },
+              {
+                "x": 3900.0,
+                "y": 706.0
+              },
+              {
+                "x": 3828.0,
+                "y": 706.0
+              },
+              {
+                "x": 3828.0,
+                "y": 1117.0
+              },
+              {
+                "x": 1703.0,
+                "y": 1117.0
+              },
+              {
+                "x": 1703.0,
+                "y": 1280.0
+              },
+              {
+                "x": 1674.0,
+                "y": 1280.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "sections": [
+          {
+            "startX": 1789.0,
+            "startY": 269.6666666666667,
+            "endX": 286.0,
+            "endY": 473.5714285714284,
+            "bendPoints": [
+              {
+                "x": 1789.0,
+                "y": 395.99999999999994
+              },
+              {
+                "x": 286.0,
+                "y": 395.99999999999994
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.CastNetworkModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuService": {
+        "sections": [
+          {
+            "startX": 799.0,
+            "startY": 2489.0,
+            "endX": 2806.0,
+            "endY": 1781.0,
+            "bendPoints": [
+              {
+                "x": 799.0,
+                "y": 2643.0
+              },
+              {
+                "x": 55.0,
+                "y": 2643.0
+              },
+              {
+                "x": 55.0,
+                "y": 1513.0
+              },
+              {
+                "x": 3344.0,
+                "y": 1513.0
+              },
+              {
+                "x": 3344.0,
+                "y": 1628.0
+              },
+              {
+                "x": 2806.0,
+                "y": 1628.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.local.RokuIpLocalDataSourceImpl": {
+        "sections": [
+          {
+            "startX": 556.1428571428571,
+            "startY": 2489.0,
+            "endX": 3334.0,
+            "endY": 1729.0,
+            "bendPoints": [
+              {
+                "x": 556.0,
+                "y": 2563.0
+              },
+              {
+                "x": 556.0,
+                "y": 2613.0
+              },
+              {
+                "x": 65.0,
+                "y": 2613.0
+              },
+              {
+                "x": 65.0,
+                "y": 1523.0
+              },
+              {
+                "x": 3334.0,
+                "y": 1523.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.datasource.remote.RokuRemoteDataSourceImpl": {
+        "sections": [
+          {
+            "startX": 590.4285714285714,
+            "startY": 2489.0,
+            "endX": 2416.0,
+            "endY": 1677.0,
+            "bendPoints": [
+              {
+                "x": 590.0,
+                "y": 2563.0
+              },
+              {
+                "x": 590.0,
+                "y": 2613.0
+              },
+              {
+                "x": 2081.0,
+                "y": 2613.0
+              },
+              {
+                "x": 2081.0,
+                "y": 2311.0
+              },
+              {
+                "x": 1797.0,
+                "y": 2311.0
+              },
+              {
+                "x": 1797.0,
+                "y": 1553.0
+              },
+              {
+                "x": 2416.0,
+                "y": 1553.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.data.repository.RokuCastRepositoryImpl": {
+        "sections": [
+          {
+            "startX": 453.2857142857143,
+            "startY": 2489.0,
+            "endX": 3676.0,
+            "endY": 1763.6666666666667,
+            "bendPoints": [
+              {
+                "x": 453.0,
+                "y": 2563.0
+              },
+              {
+                "x": 453.0,
+                "y": 2633.0
+              },
+              {
+                "x": 3870.0,
+                "y": 2633.0
+              },
+              {
+                "x": 3870.0,
+                "y": 1553.0
+              },
+              {
+                "x": 3676.0,
+                "y": 1553.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuIpLocalDataSource": {
+        "sections": [
+          {
+            "startX": 487.57142857142856,
+            "startY": 2489.0,
+            "endX": 2261.0,
+            "endY": 2073.0,
+            "bendPoints": [
+              {
+                "x": 488.0,
+                "y": 2563.0
+              },
+              {
+                "x": 488.0,
+                "y": 2593.0
+              },
+              {
+                "x": 75.0,
+                "y": 2593.0
+              },
+              {
+                "x": 75.0,
+                "y": 1533.0
+              },
+              {
+                "x": 2436.0,
+                "y": 1533.0
+              },
+              {
+                "x": 2436.0,
+                "y": 1638.0
+              },
+              {
+                "x": 2261.0,
+                "y": 1638.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource": {
+        "sections": [
+          {
+            "startX": 521.8571428571429,
+            "startY": 2489.0,
+            "endX": 2581.0,
+            "endY": 2073.0,
+            "bendPoints": [
+              {
+                "x": 522.0,
+                "y": 2563.0
+              },
+              {
+                "x": 522.0,
+                "y": 2623.0
+              },
+              {
+                "x": 3880.0,
+                "y": 2623.0
+              },
+              {
+                "x": 3880.0,
+                "y": 1483.0
+              },
+              {
+                "x": 3521.0,
+                "y": 1483.0
+              },
+              {
+                "x": 3521.0,
+                "y": 1984.0
+              },
+              {
+                "x": 2581.0,
+                "y": 1984.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.DataModule->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "sections": [
+          {
+            "startX": 624.7142857142857,
+            "startY": 2489.0,
+            "endX": 1933.0,
+            "endY": 2051.5714285714284,
+            "bendPoints": [
+              {
+                "x": 625.0,
+                "y": 2563.0
+              },
+              {
+                "x": 625.0,
+                "y": 2603.0
+              },
+              {
+                "x": 85.0,
+                "y": 2603.0
+              },
+              {
+                "x": 85.0,
+                "y": 1543.0
+              },
+              {
+                "x": 2426.0,
+                "y": 1543.0
+              },
+              {
+                "x": 2426.0,
+                "y": 1628.0
+              },
+              {
+                "x": 1933.0,
+                "y": 1628.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider": {
+        "sections": [
+          {
+            "startX": 319.0,
+            "startY": 2489.0,
+            "endX": 4132.0,
+            "endY": 374.0,
+            "bendPoints": [
+              {
+                "x": 319.0,
+                "y": 2653.0
+              },
+              {
+                "x": 12.0,
+                "y": 2653.0
+              },
+              {
+                "x": 12.0,
+                "y": 12.0
+              },
+              {
+                "x": 4202.0,
+                "y": 12.0
+              },
+              {
+                "x": 4202.0,
+                "y": 314.0
+              },
+              {
+                "x": 4132.0,
+                "y": 314.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.di.ResourcesModule->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl": {
+        "sections": [
+          {
+            "startX": 239.0,
+            "startY": 2489.0,
+            "endX": 4072.0,
+            "endY": 220.0,
+            "bendPoints": [
+              {
+                "x": 239.0,
+                "y": 2583.0
+              },
+              {
+                "x": 23.0,
+                "y": 2583.0
+              },
+              {
+                "x": 23.0,
+                "y": 22.0
+              },
+              {
+                "x": 4072.0,
+                "y": 22.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.datasource.RokuRemoteDataSource->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "sections": [
+          {
+            "startX": 2581.0,
+            "startY": 2157.0,
+            "endX": 2405.0,
+            "endY": 1186.0,
+            "bendPoints": [
+              {
+                "x": 2581.0,
+                "y": 2321.0
+              },
+              {
+                "x": 45.0,
+                "y": 2321.0
+              },
+              {
+                "x": 45.0,
+                "y": 716.0
+              },
+              {
+                "x": 2405.0,
+                "y": 716.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoRokuIp->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 405.0,
+            "startY": 108.0,
+            "endX": 405.0,
+            "endY": 148.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.NoVideoFound->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 665.0,
+            "startY": 108.0,
+            "endX": 439.2857142857142,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 665.0,
+                "y": 118.0
+              },
+              {
+                "x": 439.2857142857142,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.RokuRejected->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 925.0,
+            "startY": 108.0,
+            "endX": 473.57142857142856,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 925.0,
+                "y": 128.0
+              },
+              {
+                "x": 473.57142857142856,
+                "y": 128.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Sent->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 1185.0,
+            "startY": 108.0,
+            "endX": 507.8571428571428,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 1185.0,
+                "y": 138.0
+              },
+              {
+                "x": 507.8571428571428,
+                "y": 138.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome.Unreachable->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 144.0,
+            "startY": 108.0,
+            "endX": 336.4285714285714,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 144.0,
+                "y": 128.0
+              },
+              {
+                "x": 336.4285714285714,
+                "y": 128.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Error->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "sections": [
+          {
+            "startX": 1717.0,
+            "startY": 108.0,
+            "endX": 1626.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 1717.0,
+                "y": 118.0
+              },
+              {
+                "x": 1626.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Loading->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "sections": [
+          {
+            "startX": 1977.0,
+            "startY": 108.0,
+            "endX": 1666.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 1977.0,
+                "y": 128.0
+              },
+              {
+                "x": 1666.0,
+                "y": 128.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState.Success->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "sections": [
+          {
+            "startX": 1445.0,
+            "startY": 108.0,
+            "endX": 1506.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 1445.0,
+                "y": 118.0
+              },
+              {
+                "x": 1506.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "sections": [
+          {
+            "startX": 1973.0,
+            "startY": 2135.5714285714284,
+            "endX": 2445.0,
+            "endY": 1186.0,
+            "bendPoints": [
+              {
+                "x": 1973.0,
+                "y": 2281.0
+              },
+              {
+                "x": 3930.0,
+                "y": 2281.0
+              },
+              {
+                "x": 3930.0,
+                "y": 676.0
+              },
+              {
+                "x": 3795.0,
+                "y": 676.0
+              },
+              {
+                "x": 3795.0,
+                "y": 1147.0
+              },
+              {
+                "x": 2445.0,
+                "y": 1147.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository->tech.codeabsolute.rokucast.feature.cast.domain.model.ResultState": {
+        "sections": [
+          {
+            "startX": 2053.0,
+            "startY": 2135.5714285714284,
+            "endX": 1714.0,
+            "endY": 1310.0,
+            "bendPoints": [
+              {
+                "x": 2053.0,
+                "y": 2271.0
+              },
+              {
+                "x": 3920.0,
+                "y": 2271.0
+              },
+              {
+                "x": 3920.0,
+                "y": 686.0
+              },
+              {
+                "x": 3806.0,
+                "y": 686.0
+              },
+              {
+                "x": 3806.0,
+                "y": 1097.0
+              },
+              {
+                "x": 1714.0,
+                "y": 1097.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.model.CastOutcome": {
+        "sections": [
+          {
+            "startX": 3245.0,
+            "startY": 153.0,
+            "endX": 443.7142857142858,
+            "endY": 569.0,
+            "bendPoints": [
+              {
+                "x": 3245.0,
+                "y": 173.0
+              },
+              {
+                "x": 3064.0,
+                "y": 173.0
+              },
+              {
+                "x": 3064.0,
+                "y": 346.0
+              },
+              {
+                "x": 347.0,
+                "y": 346.0
+              },
+              {
+                "x": 347.0,
+                "y": 539.0
+              },
+              {
+                "x": 443.7142857142858,
+                "y": 539.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.model.CastRequest": {
+        "sections": [
+          {
+            "startX": 3325.0,
+            "startY": 153.0,
+            "endX": 2230.0,
+            "endY": 445.0,
+            "bendPoints": [
+              {
+                "x": 3325.0,
+                "y": 366.0
+              },
+              {
+                "x": 2230.0,
+                "y": 366.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "sections": [
+          {
+            "startX": 3420.0,
+            "startY": 894.0,
+            "endX": 2013.0,
+            "endY": 2051.5714285714284,
+            "bendPoints": [
+              {
+                "x": 3420.0,
+                "y": 1067.0
+              },
+              {
+                "x": 106.0,
+                "y": 1067.0
+              },
+              {
+                "x": 106.0,
+                "y": 1493.0
+              },
+              {
+                "x": 3499.0,
+                "y": 1493.0
+              },
+              {
+                "x": 3499.0,
+                "y": 1934.0
+              },
+              {
+                "x": 2013.0,
+                "y": 1934.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase.Input": {
+        "sections": [
+          {
+            "startX": 924.0,
+            "startY": 108.0,
+            "endX": 834.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 924.0,
+                "y": 138.0
+              },
+              {
+                "x": 834.0,
+                "y": 138.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase": {
+        "sections": [
+          {
+            "startX": 844.0,
+            "startY": 108.0,
+            "endX": 524.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 844.0,
+                "y": 118.0
+              },
+              {
+                "x": 524.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "sections": [
+          {
+            "startX": 3681.0,
+            "startY": 894.0,
+            "endX": 2053.0,
+            "endY": 2051.5714285714284,
+            "bendPoints": [
+              {
+                "x": 3681.0,
+                "y": 1077.0
+              },
+              {
+                "x": 117.0,
+                "y": 1077.0
+              },
+              {
+                "x": 117.0,
+                "y": 1483.0
+              },
+              {
+                "x": 3510.0,
+                "y": 1483.0
+              },
+              {
+                "x": 3510.0,
+                "y": 1954.0
+              },
+              {
+                "x": 2053.0,
+                "y": 1954.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.FlowUseCase": {
+        "sections": [
+          {
+            "startX": 1185.0,
+            "startY": 108.0,
+            "endX": 1135.0,
+            "endY": 148.0,
+            "bendPoints": [
+              {
+                "x": 1185.0,
+                "y": 118.0
+              },
+              {
+                "x": 1135.0,
+                "y": 118.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.repository.RokuCastRepository": {
+        "sections": [
+          {
+            "startX": 2780.0,
+            "startY": 894.0,
+            "endX": 1973.0,
+            "endY": 2051.5714285714284,
+            "bendPoints": [
+              {
+                "x": 2780.0,
+                "y": 904.0
+              },
+              {
+                "x": 2769.0,
+                "y": 904.0
+              },
+              {
+                "x": 2769.0,
+                "y": 1057.0
+              },
+              {
+                "x": 95.0,
+                "y": 1057.0
+              },
+              {
+                "x": 95.0,
+                "y": 1503.0
+              },
+              {
+                "x": 3488.0,
+                "y": 1503.0
+              },
+              {
+                "x": 3488.0,
+                "y": 1924.0
+              },
+              {
+                "x": 1973.0,
+                "y": 1924.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase->tech.codeabsolute.rokucast.feature.cast.domain.usecase.UseCase": {
+        "sections": [
+          {
+            "startX": 444.0,
+            "startY": 108.0,
+            "endX": 444.0,
+            "endY": 148.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.CastRequested->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent": {
+        "sections": [
+          {
+            "startX": 404.0,
+            "startY": 212.0,
+            "endX": 192.0,
+            "endY": 282.0,
+            "bendPoints": [
+              {
+                "x": 404.0,
+                "y": 222.0
+              },
+              {
+                "x": 192.0,
+                "y": 222.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.LocalNetworkPermissionDenied->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent": {
+        "sections": [
+          {
+            "startX": 664.0,
+            "startY": 212.0,
+            "endX": 240.0,
+            "endY": 282.0,
+            "bendPoints": [
+              {
+                "x": 664.0,
+                "y": 232.0
+              },
+              {
+                "x": 240.0,
+                "y": 232.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent.RokuIpChanged->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent": {
+        "sections": [
+          {
+            "startX": 144.0,
+            "startY": 212.0,
+            "endX": 144.0,
+            "endY": 282.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreen->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel": {
+        "sections": [
+          {
+            "startX": 924.0,
+            "startY": 108.0,
+            "endX": 924.0,
+            "endY": 128.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.core.Mapper": {
+        "sections": [
+          {
+            "startX": 3321.0,
+            "startY": 458.0,
+            "endX": 1771.0,
+            "endY": 3089.0,
+            "bendPoints": [
+              {
+                "x": 3321.0,
+                "y": 656.0
+              },
+              {
+                "x": 34.0,
+                "y": 656.0
+              },
+              {
+                "x": 34.0,
+                "y": 2935.0
+              },
+              {
+                "x": 1771.0,
+                "y": 2935.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.core.ScreenState": {
+        "sections": [
+          {
+            "startX": 3369.0,
+            "startY": 458.0,
+            "endX": 1080.0,
+            "endY": 3203.0,
+            "bendPoints": [
+              {
+                "x": 3369.0,
+                "y": 666.0
+              },
+              {
+                "x": 3940.0,
+                "y": 666.0
+              },
+              {
+                "x": 3940.0,
+                "y": 2925.0
+              },
+              {
+                "x": 2101.0,
+                "y": 2925.0
+              },
+              {
+                "x": 2101.0,
+                "y": 3040.0
+              },
+              {
+                "x": 1109.0,
+                "y": 3040.0
+              },
+              {
+                "x": 1109.0,
+                "y": 3183.0
+              },
+              {
+                "x": 1080.0,
+                "y": 3183.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapperInput": {
+        "sections": [
+          {
+            "startX": 996.0,
+            "startY": 366.0,
+            "endX": 1079.0,
+            "endY": 386.0,
+            "bendPoints": [
+              {
+                "x": 996.0,
+                "y": 376.0
+              },
+              {
+                "x": 1079.0,
+                "y": 376.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel": {
+        "sections": [
+          {
+            "startX": 852.0,
+            "startY": 366.0,
+            "endX": 810.0,
+            "endY": 386.0,
+            "bendPoints": [
+              {
+                "x": 852.0,
+                "y": 376.0
+              },
+              {
+                "x": 810.0,
+                "y": 376.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProviderImpl->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider": {
+        "sections": [
+          {
+            "startX": 1651.0,
+            "startY": 212.0,
+            "endX": 1651.0,
+            "endY": 282.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.core.ScreenState": {
+        "sections": [
+          {
+            "startX": 3369.0,
+            "startY": 304.0,
+            "endX": 1120.0,
+            "endY": 3203.0,
+            "bendPoints": [
+              {
+                "x": 3369.0,
+                "y": 344.0
+              },
+              {
+                "x": 3630.0,
+                "y": 344.0
+              },
+              {
+                "x": 3630.0,
+                "y": 656.0
+              },
+              {
+                "x": 3951.0,
+                "y": 656.0
+              },
+              {
+                "x": 3951.0,
+                "y": 2935.0
+              },
+              {
+                "x": 2111.0,
+                "y": 2935.0
+              },
+              {
+                "x": 2111.0,
+                "y": 3050.0
+              },
+              {
+                "x": 1120.0,
+                "y": 3050.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.CastVideoUseCase": {
+        "sections": [
+          {
+            "startX": 3297.0,
+            "startY": 304.0,
+            "endX": 3340.0,
+            "endY": 810.0,
+            "bendPoints": [
+              {
+                "x": 3297.0,
+                "y": 354.0
+              },
+              {
+                "x": 3060.0,
+                "y": 354.0
+              },
+              {
+                "x": 3060.0,
+                "y": 666.0
+              },
+              {
+                "x": 3340.0,
+                "y": 666.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.ObserveRokuIpUseCase": {
+        "sections": [
+          {
+            "startX": 3393.0,
+            "startY": 304.0,
+            "endX": 3641.0,
+            "endY": 810.0,
+            "bendPoints": [
+              {
+                "x": 3393.0,
+                "y": 334.0
+              },
+              {
+                "x": 3641.0,
+                "y": 334.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.domain.usecase.SaveRokuIpUseCase": {
+        "sections": [
+          {
+            "startX": 3273.0,
+            "startY": 304.0,
+            "endX": 2820.0,
+            "endY": 810.0,
+            "bendPoints": [
+              {
+                "x": 3273.0,
+                "y": 344.0
+              },
+              {
+                "x": 3049.0,
+                "y": 344.0
+              },
+              {
+                "x": 3049.0,
+                "y": 666.0
+              },
+              {
+                "x": 2820.0,
+                "y": 666.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastEvent": {
+        "sections": [
+          {
+            "startX": 828.0,
+            "startY": 212.0,
+            "endX": 288.0,
+            "endY": 282.0,
+            "bendPoints": [
+              {
+                "x": 828.0,
+                "y": 242.0
+              },
+              {
+                "x": 288.0,
+                "y": 242.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenMapper": {
+        "sections": [
+          {
+            "startX": 924.0,
+            "startY": 212.0,
+            "endX": 924.0,
+            "endY": 282.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenResourcesProvider": {
+        "sections": [
+          {
+            "startX": 1020.0,
+            "startY": 212.0,
+            "endX": 1591.0,
+            "endY": 282.0,
+            "bendPoints": [
+              {
+                "x": 1020.0,
+                "y": 222.0
+              },
+              {
+                "x": 1591.0,
+                "y": 222.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent": {
+        "sections": [
+          {
+            "startX": 996.0,
+            "startY": 212.0,
+            "endX": 1311.0,
+            "endY": 282.0,
+            "bendPoints": [
+              {
+                "x": 996.0,
+                "y": 232.0
+              },
+              {
+                "x": 1311.0,
+                "y": 232.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastScreenViewModel->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiModel": {
+        "sections": [
+          {
+            "startX": 900.0,
+            "startY": 212.0,
+            "endX": 730.0,
+            "endY": 386.0,
+            "bendPoints": [
+              {
+                "x": 900.0,
+                "y": 272.0
+              },
+              {
+                "x": 730.0,
+                "y": 272.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent.ShowMessage->tech.codeabsolute.rokucast.feature.cast.ui.RokuCastUiEvent": {
+        "sections": [
+          {
+            "startX": 1391.0,
+            "startY": 212.0,
+            "endX": 1391.0,
+            "endY": 282.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule->tech.codeabsolute.rokucast.core.CrashReporter": {
+        "sections": [
+          {
+            "startX": 1667.0,
+            "startY": 2489.0,
+            "endX": 2031.0,
+            "endY": 3089.0,
+            "bendPoints": [
+              {
+                "x": 1667.0,
+                "y": 2643.0
+              },
+              {
+                "x": 2031.0,
+                "y": 2643.0
+              }
+            ]
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.infrastructure.di.InfrastructureModule->tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl": {
+        "sections": [
+          {
+            "startX": 1587.0,
+            "startY": 2489.0,
+            "endX": 1587.0,
+            "endY": 2747.0,
+            "bendPoints": []
+          }
+        ]
+      },
+      "tech.codeabsolute.rokucast.infrastructure.reporting.CrashReporterImpl->tech.codeabsolute.rokucast.core.CrashReporter": {
+        "sections": [
+          {
+            "startX": 1587.0,
+            "startY": 2831.0,
+            "endX": 1971.0,
+            "endY": 3089.0,
+            "bendPoints": [
+              {
+                "x": 1587.0,
+                "y": 2925.0
+              },
+              {
+                "x": 1971.0,
+                "y": 2925.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

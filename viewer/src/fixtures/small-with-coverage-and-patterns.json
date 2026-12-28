@@ -1,0 +1,96 @@
+{
+  "kind": "architecture-diagram",
+  "schemaVersion": "1.0.0",
+  "generator": {
+    "name": "archmap",
+    "version": "0.1.0"
+  },
+  "project": {
+    "name": "Sample",
+    "analyzedAt": "2026-12-22T00:00:00Z"
+  },
+  "coverageReports": {
+    "provided": 1
+  },
+  "modules": [
+    {
+      "id": ":app",
+      "name": "app",
+      "dir": "app"
+    }
+  ],
+  "layers": [
+    {
+      "id": "ui",
+      "name": "UI",
+      "order": 0,
+      "color": null,
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "id": "com.example.HomeViewModel",
+      "name": "HomeViewModel",
+      "kind": "CLASS",
+      "moduleId": ":app",
+      "packageName": "com.example",
+      "outerTypeId": null,
+      "isCompanion": false,
+      "isTest": false,
+      "layerId": "ui",
+      "filePath": "app/src/main/kotlin/com/example/HomeViewModel.kt",
+      "externalSupertypes": [],
+      "coverage": {
+        "lines": {
+          "covered": 8,
+          "total": 10
+        },
+        "branches": {
+          "covered": 2,
+          "total": 4
+        },
+        "methods": {
+          "covered": 3,
+          "total": 3
+        }
+      },
+      "roles": [
+        "view-model"
+      ]
+    }
+  ],
+  "edges": [],
+  "patterns": [
+    {
+      "id": "mvvm:com.example.HomeViewModel",
+      "pattern": "mvvm",
+      "confidence": "HIGH",
+      "participants": [
+        "com.example.HomeViewModel"
+      ],
+      "evidence": [
+        {
+          "kind": "NAMING",
+          "summary": "Class name ends with ViewModel",
+          "typeIds": [
+            "com.example.HomeViewModel"
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "engine": "elk-layered",
+    "nodes": {
+      "com.example.HomeViewModel": {
+        "x": 10.0,
+        "y": 20.0,
+        "width": 180.0,
+        "height": 80.0
+      }
+    },
+    "groups": {},
+    "edgeRoutes": {}
+  }
+}
