@@ -25,6 +25,24 @@ application {
     applicationName = "archmap"
 }
 
+val viewerRoot = rootProject.projectDir.resolve("viewer")
+
+val buildViewer by tasks.registering(Exec::class) {
+    workingDir(viewerRoot)
+    commandLine("sh", "-c", "npm ci && npm run build")
+}
+
+val copyViewerTemplate by tasks.registering(Copy::class) {
+    dependsOn(buildViewer)
+    from(viewerRoot.resolve("dist/index.html"))
+    into("build/resources/main/archmap")
+    rename { "viewer-template.html" }
+}
+
+tasks.named("jar") {
+    dependsOn(copyViewerTemplate)
+}
+
 tasks.test {
     useJUnitPlatform()
 }

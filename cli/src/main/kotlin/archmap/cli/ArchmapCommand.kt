@@ -26,7 +26,7 @@ import kotlin.io.path.createDirectories
 import kotlin.io.path.exists
 import kotlin.io.path.isDirectory
 
-class ArchmapCommand : CliktCommand(name = "archmap") {
+open class ArchmapCommand : CliktCommand(name = "archmap") {
     override fun help(context: Context): String = "Generate an architecture diagram for a Kotlin/Java repository."
 
     private val repoArg: String? by argument(name = "REPO", help = "Repository root to analyze").optional()
@@ -77,7 +77,7 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         val diagram = ElkLayoutEngine.layout(loaded)
 
         val json = diagram.toJsonString()
-        val html = renderPlaceholderHtml(diagram)
+        val html = renderViewerHtml(diagram)
 
         val jsonPath = outputDirectory.resolve("architecture.json")
         val htmlPath = outputDirectory.resolve("architecture.html")
@@ -190,30 +190,31 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         }
     }
 
-    private fun renderPlaceholderHtml(diagram: ArchitectureDiagram): String {
-        val title = escapeHtml(diagram.project.name)
-        return """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>archmap - $title</title>
-</head>
-<body>
-  <h1>archmap: $title</h1>
-  <p>Viewer embedding is implemented in Milestone 8.</p>
-  <p>Types: ${diagram.types.size} | Edges: ${diagram.edges.size}</p>
-</body>
-</html>
-"""
+    protected open fun loadViewerTemplate(): String {
+        val resource = ArchmapCommand::class.java.getResource("/archmap/viewer-template.html")
+        if (resource == null) {
+            throw AnalysisException("Viewer template not found: archmap/viewer-template.html")
+        }
+        return try {
+            resource.readText()
+        } catch (e: Exception) {
+            throw AnalysisException("Viewer template is not readable: ${e.message}")
+        }
     }
 
-    private fun escapeHtml(value: String): String = value
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace("\"", "&quot;")
-        .replace("'", "&#39;")
+    private fun renderViewerHtml(diagram: ArchitectureDiagram): String {
+        val template = loadViewerTemplate()
+        return renderViewerHtml(template, diagram)
+    }
+
+    internal fun renderViewerHtml(template: String, diagram: ArchitectureDiagram): String {
+        val marker = """<script id="archmap-data" type="application/json">__ARCHMAP_DATA__</script>"""
+        if (template.split(marker).size - 1 != 1) {
+            throw AnalysisException("Viewer template must contain exactly one archmap-data script slot")
+        }
+        val json = diagram.toJsonString().replace("<", "\\u003c")
+        return template.replace(marker, """<script id="archmap-data" type="application/json">$json</script>""")
+    }
 
     private fun openHtml(path: Path) {
         val os = System.getProperty("os.name").lowercase()

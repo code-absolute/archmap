@@ -4,6 +4,7 @@ import archmap.analyzer.GradleProjectInspectionException
 import archmap.model.architectureDiagramFromJson
 import com.github.ajalt.clikt.testing.test
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Files
@@ -34,7 +35,32 @@ class ArchmapCommandTest {
         assertThat(out.resolve("architecture.json")).exists()
         assertThat(out.resolve("architecture.html")).exists()
         assertThat(Files.readString(out.resolve("architecture.json"))).contains("\"schemaVersion\": \"1.0.0\"")
-        assertThat(Files.readString(out.resolve("architecture.html"))).contains("archmap: Sample")
+        val html = Files.readString(out.resolve("architecture.html"))
+        assertThat(html).contains("""<script id="archmap-data" type="application/json">""")
+        assertThat(html).contains("\"schemaVersion\": \"1.0.0\"")
+    }
+
+    @Test
+    fun `escapes less than in embedded viewer data`() {
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson().replace("\"Sample\"", "\"A < B\""))
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = ArchmapCommand().test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(0)
+        val html = Files.readString(out.resolve("architecture.html"))
+        assertThat(html).contains("\\u003c")
+        assertThat(html).contains("\"name\": \"A \\u003c B\"")
     }
 
     @Test
@@ -181,6 +207,76 @@ class ArchmapCommandTest {
         assertThat(json).contains("\"covered\": 3")
         assertThat(json).contains("\"total\": 4")
         assertThat(result.stderr).contains("Unmatched coverage entry")
+    }
+
+    @Test
+    fun `renderViewerHtml rejects template without data token`() {
+        val diagram = architectureDiagramFromJson(minimalModelJson())
+        val template = "<html><body></body></html>"
+        assertThatThrownBy { ArchmapCommand().renderViewerHtml(template, diagram) }
+            .isInstanceOf(AnalysisException::class.java)
+            .hasMessageContaining("exactly one archmap-data script slot")
+    }
+
+    @Test
+    fun `renderViewerHtml rejects template with duplicate data token`() {
+        val diagram = architectureDiagramFromJson(minimalModelJson())
+        val template = """<script id="archmap-data" type="application/json">__ARCHMAP_DATA__</script>""" +
+            """<script id="archmap-data" type="application/json">__ARCHMAP_DATA__</script>"""
+        assertThatThrownBy { ArchmapCommand().renderViewerHtml(template, diagram) }
+            .isInstanceOf(AnalysisException::class.java)
+            .hasMessageContaining("exactly one archmap-data script slot")
+    }
+
+    @Test
+    fun `broken template produces exit 1 and no partial report`() {
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson())
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = object : ArchmapCommand() {
+            override fun loadViewerTemplate(): String = "<html>no slot</html>"
+        }.test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(ExitCodes.ANALYSIS_FAILED)
+        assertThat(Files.exists(out.resolve("architecture.json"))).isFalse()
+        assertThat(Files.exists(out.resolve("architecture.html"))).isFalse()
+    }
+
+    @Test
+    fun `missing template produces exit 1 and no partial report`() {
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson())
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = object : ArchmapCommand() {
+            override fun loadViewerTemplate(): String {
+                throw AnalysisException("Viewer template not found: archmap/viewer-template.html")
+            }
+        }.test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(ExitCodes.ANALYSIS_FAILED)
+        assertThat(result.stderr).contains("Viewer template not found")
+        assertThat(Files.exists(out.resolve("architecture.json"))).isFalse()
+        assertThat(Files.exists(out.resolve("architecture.html"))).isFalse()
     }
 
     private fun minimalModelJson(): String = """
