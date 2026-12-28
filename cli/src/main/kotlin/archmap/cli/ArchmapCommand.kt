@@ -7,6 +7,7 @@ import archmap.analyzer.GradleProjectInspectionException
 import archmap.analyzer.GradleProjectInspector
 import archmap.analyzer.LayerOverridesConfig
 import archmap.analyzer.SourceAnalyzer
+import archmap.analyzer.layout.ElkLayoutEngine
 import archmap.model.ArchitectureDiagram
 import archmap.model.architectureDiagramFromJson
 import archmap.model.toJsonString
@@ -69,10 +70,11 @@ class ArchmapCommand : CliktCommand(name = "archmap") {
         val outputDirectory = Path.of(outDirArg ?: ".").toAbsolutePath().normalize()
         ensureWritableOutputDir(outputDirectory)
 
-        val diagram = loadDiagram(repoRoot, loadedConfig, resolvedCoverage)
-        if (diagram.types.isEmpty()) {
+        val loaded = loadDiagram(repoRoot, loadedConfig, resolvedCoverage)
+        if (loaded.types.isEmpty()) {
             throw AnalysisException("No types found. Check REPO and inputs.modules filters.")
         }
+        val diagram = ElkLayoutEngine.layout(loaded)
 
         val json = diagram.toJsonString()
         val html = renderPlaceholderHtml(diagram)

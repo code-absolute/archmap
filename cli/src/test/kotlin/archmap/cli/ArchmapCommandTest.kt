@@ -1,6 +1,7 @@
 package archmap.cli
 
 import archmap.analyzer.GradleProjectInspectionException
+import archmap.model.architectureDiagramFromJson
 import com.github.ajalt.clikt.testing.test
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -34,6 +35,28 @@ class ArchmapCommandTest {
         assertThat(out.resolve("architecture.html")).exists()
         assertThat(Files.readString(out.resolve("architecture.json"))).contains("\"schemaVersion\": \"1.0.0\"")
         assertThat(Files.readString(out.resolve("architecture.html"))).contains("archmap: Sample")
+    }
+
+    @Test
+    fun `writes precomputed node layout into architecture json`() {
+        val model = tempDir.resolve("model.json")
+        Files.writeString(model, minimalModelJson())
+        val config = tempDir.resolve("archmap.yaml")
+        Files.writeString(
+            config,
+            """
+            configVersion: 1
+            inputs:
+              modelFile: model.json
+            """.trimIndent(),
+        )
+        val out = tempDir.resolve("out")
+
+        val result = ArchmapCommand().test("--config ${config} --out ${out}")
+
+        assertThat(result.statusCode).isEqualTo(0)
+        val diagram = architectureDiagramFromJson(Files.readString(out.resolve("architecture.json")))
+        assertThat(diagram.layout.nodes).containsKey("com.example.Foo")
     }
 
     @Test
