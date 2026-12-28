@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -11,6 +12,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.gradle.tooling.api)
     implementation(libs.kotlin.analysis.api.standalone)
+    implementation(libs.elk.core)
+    implementation(libs.elk.layered)
+    implementation(libs.xbase.lib)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)

@@ -1,0 +1,28 @@
+{
+  "engine": "elk-layered",
+  "options": {
+    "elk.algorithm": "layered",
+    "elk.direction": "DOWN",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.partitioning.activate": "true",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.spacing.nodeNode": "40",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "80",
+    "elk.layered.spacing.edgeNodeBetweenLayers": "20",
+    "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
+    "elk.layered.cycleBreaking.strategy": "DEPTH_FIRST",
+    "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES"
+  },
+  "node": {
+    "width": 240,
+    "height": 84
+  },
+  "padding": {
+    "layer": 40,
+    "package": 24
+  },
+  "viewerDefaults": {
+    "collapsePackagesAboveTypes": 200
+  }
+}
