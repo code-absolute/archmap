@@ -1,0 +1,29 @@
+name: Smoke
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: code-absolute/archmap
+          path: archmap
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - name: Build distribution
+        working-directory: archmap
+        run: ./gradlew :cli:distZip -q
+      - name: Unzip distribution
+        run: |
+          mkdir -p /tmp/archmap-dist
+          unzip -q "$(find archmap/build/distributions -name 'archmap-*.zip' | head -1)" -d /tmp/archmap-dist
+      - name: Checkout RokuCast
+        run: git clone --depth 1 https://github.com/code-absolute/roku-cast.git /tmp/roku-cast
+      - name: Run archmap on RokuCast
+        run: /tmp/archmap-dist/archmap-0.1.0/bin/archmap /tmp/roku-cast --out /tmp/archmap-out
